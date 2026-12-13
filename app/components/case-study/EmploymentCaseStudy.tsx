@@ -28,7 +28,7 @@ export default function EmploymentCaseStudy({ duration, sections }: EmploymentCa
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const index = sections.findIndex(
-              (s) => entry.target.id === `section-${s.heading.replace(/\s+/g, '-').toLowerCase()}`
+              (_, i) => entry.target.id === `section-${i}`
             )
             if (index !== -1) {
               setRevealed((prev) => new Set([...prev, index]))
@@ -39,9 +39,8 @@ export default function EmploymentCaseStudy({ duration, sections }: EmploymentCa
       { threshold: 0.1, rootMargin: '0px 0px -60px 0px' }
     )
 
-    const ids = sections.map((_, i) => `section-${i}`)
-    ids.forEach((id) => {
-      const el = document.getElementById(id)
+    sections.forEach((_, i) => {
+      const el = document.getElementById(`section-${i}`)
       if (el) observer.observe(el)
     })
 
@@ -51,27 +50,28 @@ export default function EmploymentCaseStudy({ duration, sections }: EmploymentCa
   const isRevealed = (index: number) => revealed.has(index)
 
   return (
-    <section className="case-study max-w-5xl mx-auto px-6 py-16">
+    <section className="case-study max-w-5xl mx-auto px-6 py-16 bg-[#fbfaf7]">
       {duration && (
-        <p className="text-sm font-medium text-muted-foreground mb-10 reveal-text">{duration}</p>
+        <p className="text-sm font-medium text-[#e86f59] mb-12 reveal-text">{duration}</p>
       )}
       {sections.map((section, index) => {
-        const sectionId = `section-${index}`
         const revealClass = isRevealed(index) ? 'reveal-active' : 'reveal-text'
         return (
           <div
             key={index}
-            id={sectionId}
-            className={`mb-14 last:mb-0 ${revealClass}`}
+            id={`section-${index}`}
+            className={`mb-20 last:mb-0 ${revealClass}`}
           >
-            <h2 className="text-2xl font-semibold tracking-tight mb-6">{section.heading}</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-8 text-[#151515]">
+              {section.heading}
+            </h2>
 
             {section.type === 'text' && section.body && (
-              <div className="space-y-6 text-slate-800" dangerouslySetInnerHTML={{ __html: section.body }} />
+              <div className="space-y-6 text-[#656560] leading-8" dangerouslySetInnerHTML={{ __html: section.body }} />
             )}
 
             {section.images && section.images.length > 0 && (
-              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {section.images.map((image, i) => (
                   <figure key={i} className="m-0 p-0 reveal-image">
                     <img
@@ -79,7 +79,7 @@ export default function EmploymentCaseStudy({ duration, sections }: EmploymentCa
                       alt={image.alt}
                       loading="lazy"
                       decoding="async"
-                      className="w-full h-auto rounded-xl border border-slate-200 shadow-sm"
+                      className="w-full h-auto rounded-[26px] border border-[#d8d8d2] bg-[#fbfaf7]"
                     />
                   </figure>
                 ))}
