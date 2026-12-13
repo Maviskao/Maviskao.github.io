@@ -69,27 +69,26 @@ export default function CosphereTravelPage() {
       ],
     },
     {
-      heading: 'Insight 1: The Trust Gap',
+      heading: 'Key Insights',
       type: 'text',
       body: `
-        <p>While 70% of users currently rely on Facebook groups to find travel buddies, they report high anxiety regarding scams and safety. The lack of verification on these platforms forces users to spend excessive time filtering information manually.</p>
-        <p><strong>Key finding:</strong> Trust and authenticity are the primary barriers to entry. Users expressed a willingness to pay (approx. CAD $5–10/mo) if safety can be guaranteed.</p>
-      `,
-    },
-    {
-      heading: 'Insight 2: Companionship, Not Dating',
-      type: 'text',
-      body: `
-        <p>85% of participants are open to a dedicated travel companion platform, but they drew a hard line: No "Dating App Vibes". Users emphasized that they are looking for partners to split costs and provide safety, not romantic dates.</p>
-        <p><strong>Key finding:</strong> The UI/UX must strictly differentiate itself from dating apps. The focus should be on the "Journey", not just the "Face."</p>
-      `,
-    },
-    {
-      heading: 'Insight 3: Logistics Drive Compatibility',
-      type: 'text',
-      body: `
-        <p>Regarding matching criteria, over half (55%) of users ranked "Itinerary Alignment" (destination, dates, budget) as more critical than personality tests. Shared interests alone are insufficient; concrete travel plans are the core connector for solo travelers.</p>
-        <p><strong>Key finding:</strong> Matching should be based on itineraries and travel styles, not just abstract personality traits.</p>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-5">
+            <p class="text-2xl font-extrabold tracking-tight text-[#e86f59]">70%</p>
+            <p class="mt-1 font-bold text-[#151515]">The Trust Gap</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#5c5c57]">Rely on Facebook groups but fear scams due to lack of verification. Willing to pay CAD $5–10/mo if safety is guaranteed.</p>
+          </div>
+          <div class="rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-5">
+            <p class="text-2xl font-extrabold tracking-tight text-[#e86f59]">85%</p>
+            <p class="mt-1 font-bold text-[#151515]">Companionship, Not Dating</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#5c5c57]">Want a dedicated platform with zero “dating app vibes.” Focus must be on the Journey, not just the Face.</p>
+          </div>
+          <div class="rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-5">
+            <p class="text-2xl font-extrabold tracking-tight text-[#e86f59]">55%</p>
+            <p class="mt-1 font-bold text-[#151515]">Logistics Drive Fit</p>
+            <p class="mt-2 text-sm leading-relaxed text-[#5c5c57]">Ranked Itinerary Alignment (destination, dates, budget) above abstract personality tests.</p>
+          </div>
+        </div>
       `,
     },
     {
@@ -129,7 +128,7 @@ export default function CosphereTravelPage() {
       type: 'text',
       body: `
         <p><strong>Product Core:</strong> Enable users to quickly find compatible travel companions and co-create enjoyable travel experiences, bridging the gap between "finding friends" and "planning trips."</p>
-        <p><strong>Feature Prioritization Framework:</strong> We categorize features into three layers based on User Value, Feasibility, and Experience Impact:</p>
+        <p><strong>Feature Prioritization Framework (P0 / P1 / P2):</strong> Based on User Value, Feasibility, and Experience Impact, features are grouped into P0 (Core / Must-Have), P1 (Enhancement), and P2 (Advanced / Nice-to-Have) to guide MVP scope and resource allocation:</p>
         <table>
           <thead>
             <tr><th>Layer</th><th>Focus</th><th>Example Features</th></tr>
@@ -163,26 +162,21 @@ export default function CosphereTravelPage() {
       ],
     },
     {
-      heading: 'Feature Prioritization (P0/P1/P2)',
-      type: 'text',
-      body: `
-        <p>Based on User Value, Feasibility, and Experience Impact, features are categorized into P0 (must-have), P1 (enhancement), and P2 (subsequent) levels to determine development order and resource allocation.</p>
-      `,
-    },
-    {
       heading: 'Design & Iteration',
       type: 'text',
       body: `
-        <p>Based on research insights (Insight #3 & #4), I conducted three major design iterations to progressively optimize the matching experience and interface usability.</p>
+        <p>Based on research insights (Insight #2 &amp; #3), I conducted three major design iterations to progressively optimize the matching experience and interface usability.</p>
       `,
     },
     {
       heading: 'Iteration 1: Personality Cards',
       type: 'text',
       body: `
-        <p><strong>Before:</strong> Text-only descriptions; users struggled to quickly categorize themselves.</p>
-        <p><strong>After:</strong> Cards generated based on questionnaire responses to match users' travel styles, presented with visuals + one-line slogan + keyword tags.</p>
-        <p><strong>Result:</strong> 90% of users could identify the card that matched their travel style within 5 seconds.</p>
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#e5e3dc] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Before</span> Text-only descriptions; users struggled to quickly categorize themselves.</div>
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#f2eee7] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">After</span> Cards generated from questionnaire responses with visuals, a one-line slogan, and keyword tags.</div>
+          <div class="rounded-xl border border-[#f5cb4e]/60 bg-[#f5cb4e]/15 p-4 text-sm leading-relaxed text-[#151515]"><span class="mr-2 inline-block rounded-full bg-[#f5cb4e] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Result</span> <strong>90% of users</strong> identified their matching travel style card within 5 seconds.</div>
+        </div>
       `,
       images: [
         { src: '/images/portfolio/cosphere/ui1.webp', alt: 'Iteration 1: Personality Cards interface' },
@@ -192,9 +186,11 @@ export default function CosphereTravelPage() {
       heading: 'Iteration 2: Matching Interface',
       type: 'text',
       body: `
-        <p><strong>Before:</strong> List-style percentage similarity (Style 75%, Budget 60%), not intuitive.</p>
-        <p><strong>After:</strong> Radar chart visualizing compatibility across Style / Budget / Time / Pace.</p>
-        <p><strong>Result:</strong> User understanding of "why a match was made" improved from 60% to 87%.</p>
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#e5e3dc] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Before</span> List-style percentage similarity (Style 75%, Budget 60%), not intuitive.</div>
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#f2eee7] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">After</span> Radar chart visualizing compatibility across Style / Budget / Time / Pace.</div>
+          <div class="rounded-xl border border-[#f5cb4e]/60 bg-[#f5cb4e]/15 p-4 text-sm leading-relaxed text-[#151515]"><span class="mr-2 inline-block rounded-full bg-[#f5cb4e] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Result</span> User understanding of “why a match was made” improved from <strong>60% to 87%</strong>.</div>
+        </div>
       `,
       images: [
         { src: '/images/portfolio/cosphere/ui2.webp', alt: 'Iteration 2: Matching interface with compatibility radar chart' },
@@ -204,9 +200,11 @@ export default function CosphereTravelPage() {
       heading: 'Iteration 3: Comment Area',
       type: 'text',
       body: `
-        <p><strong>Before:</strong> Comment feature lacked guidance; users were unsure how to start interacting.</p>
-        <p><strong>After:</strong> Introduced a comment area to facilitate user communication; planned future feature: shared to-do list for collaborative itinerary planning.</p>
-        <p><strong>Result:</strong> Reduced user anxiety around interaction and provided a foundational channel for communication.</p>
+        <div class="space-y-3">
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#e5e3dc] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Before</span> Comment feature lacked guidance; users were unsure how to start interacting.</div>
+          <div class="rounded-xl border border-[#dfddd4] bg-[#fbfaf7] p-4 text-sm leading-relaxed"><span class="mr-2 inline-block rounded-full bg-[#f2eee7] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">After</span> Introduced a structured comment area to facilitate communication, plus planned shared to-do lists.</div>
+          <div class="rounded-xl border border-[#f5cb4e]/60 bg-[#f5cb4e]/15 p-4 text-sm leading-relaxed text-[#151515]"><span class="mr-2 inline-block rounded-full bg-[#f5cb4e] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#151515]">Result</span> Reduced user anxiety around initiating conversation and created a clear communication channel.</div>
+        </div>
       `,
     },
     {
@@ -214,19 +212,12 @@ export default function CosphereTravelPage() {
       type: 'text',
       body: `
         <p><strong>AI is an accelerator, not a silver bullet:</strong> AI speeds up research and development, but human-centered insights and empathy remain critical.</p>
-        <p><strong>Trust mechanisms should be designed early:</strong> The initial MVP omitted evaluation/review features (P1), later identified as crucial for users to take the first step.</p>
-      `,
-    },
-    {
-      heading: 'Next Steps / Planned Enhancements',
-      type: 'text',
-      body: `
+        <p><strong>Trust mechanisms should be designed early:</strong> The initial MVP deferred verification and review features (P1), which testing later proved essential for users to take the first step.</p>
+        <p><strong>Planned P1 Enhancements:</strong></p>
         <ul>
-          <li><strong>P1 (Enhancement):</strong> Review Function & Trust Indicators — Builds trust, key feature after MVP.</li>
-          <li><strong>P1 (Enhancement):</strong> Travel Diary — Increases user engagement.</li>
-          <li><strong>P1 (Enhancement):</strong> Post-Match Interaction (Chat) — Completes the experience loop.</li>
-          <li><strong>P1 (Enhancement):</strong> AI-Generated Travel Inspiration Wall — Inspires creativity and co-creation.</li>
-          <li><strong>P1 (Enhancement):</strong> Group Collaboration & Shared To-Do List — Enables collaborative itinerary planning.</li>
+          <li><strong>Review &amp; Trust Indicators:</strong> Strengthen safety and credibility post-MVP.</li>
+          <li><strong>Travel Diary &amp; Inspiration Wall:</strong> Encourage ongoing engagement and trip co-creation.</li>
+          <li><strong>Post-Match Chat &amp; Shared To-Do List:</strong> Complete the end-to-end itinerary planning loop.</li>
         </ul>
       `,
     },
@@ -241,7 +232,12 @@ export default function CosphereTravelPage() {
 
   return (
     <EmploymentCaseStudy
-      duration="Duration: 4 Months"
+      duration="Aug–Dec 2025 · 4 Months (+ Phase 2)"
+      role="Product Owner, UI/UX Designer, AI-Assisted Builder"
+      heroImage={{
+        src: '/images/portfolio/cosphere/ui1.webp',
+        alt: 'CoSphere Travel companion matching interface',
+      }}
       sections={sections}
     />
   )

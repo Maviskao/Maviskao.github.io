@@ -62,6 +62,22 @@ const segments: StudySegment[] = [
   },
   {
     type: "section",
+    heading: "Challenges",
+    blocks: [
+      {
+        type: "cards",
+        columns: 2,
+        items: [
+          { title: "No internal precedent", text: "The first accessibility project within the company." },
+          { title: "Dual compliance", text: "Had to meet both Taiwan Accessible Finance regulations and WCAG 2.1 AA." },
+          { title: "Cross-country teams", text: "Taiwan (PM, engineers, customer service) and Korea (UI/UX designers)." },
+          { title: "Tight deadline", text: "Everything had to be completed within 3 months." },
+        ],
+      },
+    ],
+  },
+  {
+    type: "section",
     heading: "Collaboration Network",
     blocks: [
       {
@@ -103,9 +119,8 @@ const segments: StudySegment[] = [
           {
             title: "Vendor Testing & Iterations",
             points: [
-              "Arranged vendor on-site testing sessions.",
-              "Converted vendor reports into actionable engineering task lists, tracked progress, and ensured fixes were delivered on time.",
-              "Coordinated with the vendor for re-testing after modifications.",
+              "Arranged vendor on-site testing sessions; Round 1 identified issues such as undersized tap targets and screen readers reading amounts digit-by-digit (e.g., “2-3-0-4-5” instead of “23,045”).",
+              "Converted vendor reports into actionable engineering task lists, coordinated fixes for touch targets and currency pronunciation, and passed Round 2 re-testing.",
             ],
           },
           {
@@ -128,32 +143,48 @@ const segments: StudySegment[] = [
         width: 1600,
         height: 901,
       },
-    ],
-  },
-  {
-    type: "section",
-    heading: "Challenges",
-    blocks: [
-      {
-        type: "ul",
-        items: [
-          { text: "First accessibility project within the company, with no internal precedent." },
-          { text: "Required to meet both Taiwan Accessible Finance regulations and WCAG 2.1 AA." },
-          { text: "Cross-country coordination: Taiwan (PM, engineers, customer service) vs Korea (UI/UX designers)." },
-          { text: "Tight deadline: Must be completed within 3 months." },
-        ],
-      },
-    ],
-  },
-  {
-    type: "images",
-    images: [
       {
         src: "/images/portfolio/line-bank/image-3.webp",
         alt: "Slide titled Designing Accessible Finance Flows for LINE Bank, showing a grid of twelve flow diagrams.",
         width: 1600,
         height: 901,
       },
+    ],
+  },
+  {
+    type: "section",
+    heading: "Outcome",
+    blocks: [
+      {
+        type: "stats",
+        items: [
+          { value: "1st", label: "Accessibility certification", text: "First certified accessible app in the company." },
+          { value: "2", label: "Platforms certified", text: "Both iOS and Android versions passed." },
+          { value: "2", label: "Testing rounds", text: "Failed round 1, fixed, and passed round 2." },
+          { value: "3 mo", label: "Delivered on time", text: "Met the NCC year-end deadline." },
+        ],
+      },
+      {
+        type: "ul",
+        items: [
+          {
+            strong: "Fully accessible key flows:",
+            text: "Login/logout, transfers, Account History, TWD interest rates, biometrics, and the accessible mode switch.",
+          },
+          { strong: "Repeatable workflow:", text: "Established an accessibility project process the organization can reuse." },
+          { strong: "Trust:", text: "Strengthened regulatory compliance and brand trust." },
+        ],
+      },
+      {
+        type: "callout",
+        label: "Impact",
+        text: "Users who rely on screen readers can now smoothly perform transfers without missing key information.",
+      },
+    ],
+  },
+  {
+    type: "images",
+    images: [
       {
         src: "/images/portfolio/line-bank/image-4.webp",
         alt: "Slide titled Accessibility Test Report (Chinese Version), with two side-by-side LINE Bank accessible-finance reports for an Android phone and an iPhone.",
@@ -170,38 +201,22 @@ const segments: StudySegment[] = [
   },
   {
     type: "section",
-    heading: "Outcome",
-    blocks: [
-      {
-        type: "ul",
-        items: [
-          { text: "Obtained official Accessibility Certification from vendor" },
-          {
-            text: "Key banking features (login/logout, transfers, Account History, TWD Interest rates, biometrics, accessible mode switch) fully accessible",
-          },
-          { text: "Established a repeatable accessibility project workflow for the organization" },
-          { text: "Strengthened regulatory compliance and brand trust" },
-        ],
-      },
-      {
-        type: "p",
-        text: "Users who rely on screen readers can now smoothly perform transfers without missing key information.",
-      },
-    ],
-  },
-  {
-    type: "section",
     heading: "Reflection",
     blocks: [
       {
-        type: "ul",
+        type: "cards",
         items: [
           {
-            text: "My role was not only progress tracking but also translating regulatory and vendor requirements into executable design and engineering tasks.",
+            title: "Beyond progress tracking",
+            text: "My role was translating regulatory and vendor requirements into executable design and engineering tasks.",
           },
-          { text: "Learned to balance Korean design system consistency with Taiwan’s legal compliance." },
           {
-            text: "Accessibility testing requires iteration and translation between disciplines; developing this skill became crucial.",
+            title: "Global system, local law",
+            text: "Learned to balance Korean design system consistency with Taiwan’s legal compliance.",
+          },
+          {
+            title: "Translation is a skill",
+            text: "Accessibility testing requires iteration and translation between disciplines.",
           },
         ],
       },

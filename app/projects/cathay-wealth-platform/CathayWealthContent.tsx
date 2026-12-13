@@ -294,7 +294,7 @@ export default function CathayWealthContent() {
               </p>
               <div className="max-w-2xl">
                 <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
-                  1-1. Desktop Research – Investor Behavior
+                  Desktop Research – Investor Behavior
                 </h2>
                 <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
                   <p>
@@ -336,7 +336,7 @@ export default function CathayWealthContent() {
               </p>
               <div className="max-w-2xl">
                 <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
-                  1-2. Focus Group – Investor Journey Mapping
+                  Focus Group – Investor Journey Mapping
                 </h2>
                 <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
                   <p>
@@ -379,7 +379,7 @@ export default function CathayWealthContent() {
               </p>
               <div className="max-w-2xl">
                 <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
-                  1-3. Competitive Analysis – Feature Benchmarking
+                  Competitive Analysis – Feature Benchmarking
                 </h2>
                 <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
                   <p>
@@ -513,12 +513,19 @@ export default function CathayWealthContent() {
           </div>
         </section>
 
-        {/* 11 · Key Learnings */}
-        <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
+        {/* 11 · Outcome */}
+        <CaseStudySection number="11 · Outcome" title="Outcome">
+          <p>
+            Successfully launched internally as a phased rollout, prioritizing a select group of wealth management clients first. This controlled release allowed the team to validate core mutual fund journeys and gather real-world feedback before scaling more broadly.
+          </p>
+        </CaseStudySection>
+
+        {/* 12 · Key Learnings */}
+        <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
               <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
-                11 · Key Learnings
+                12 · Key Learnings
               </p>
               <div>
                 <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
@@ -528,7 +535,7 @@ export default function CathayWealthContent() {
                   {keyLearnings.map((card) => (
                     <div
                       key={card.title}
-                      className="rounded-2xl border border-[#dfddd4] bg-[#f2eee7]/55 p-5"
+                      className="rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-5"
                     >
                       <p className="font-bold text-[#151515] text-[15px] mb-2">{card.title}</p>
                       <p className="text-[#5c5c57] text-sm leading-relaxed">{card.desc}</p>
@@ -538,7 +545,7 @@ export default function CathayWealthContent() {
               </div>
             </div>
 
-            <div className="mt-14 border-t border-[#e2e0d8] pt-10">
+            <div className="mt-14 border-t border-[#d8d8d2] pt-10">
               <Link
                 href="/projects"
                 className="inline-flex rounded-full bg-[#f5cb4e] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#151515] transition-transform hover:-translate-y-0.5"

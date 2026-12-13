@@ -10,16 +10,6 @@ export const metadata: Metadata = {
 const segments: StudySegment[] = [
   {
     type: "section",
-    heading: "Duration",
-    blocks: [
-      {
-        type: "p",
-        text: "12 months",
-      },
-    ],
-  },
-  {
-    type: "section",
     heading: "Overview",
     blocks: [
       {
@@ -28,7 +18,7 @@ const segments: StudySegment[] = [
       },
       {
         type: "p",
-        text: "As part of this project, I worked as a User Researcher to improve the overall help-seeking experience, focusing on understanding customer needs and pain points. The project involved enhancing Alibaba’s AI Chatbot (AliMe), which helps automate support interactions, improve customer satisfaction, and reduce operational costs.",
+        text: "As part of this project, I worked as a User Researcher to improve the overall help-seeking experience, focusing on understanding customer needs and pain points. The project involved enhancing Alibaba’s AI Chatbot, Alixiaomi, which helps automate support interactions, improve customer satisfaction, and reduce operational costs.",
       },
     ],
   },
@@ -41,19 +31,19 @@ const segments: StudySegment[] = [
         text: "The existing customer support system faced several limitations:",
       },
       {
-        type: "ul",
+        type: "cards",
         items: [
           {
-            strong: "Help Centre Ineffectiveness",
-            text: "Users struggled to find solutions through the help centre’s web interface, and FAQ content doesn’t address e-commerce issues.",
+            title: "Help Center ineffectiveness",
+            text: "Users struggled to find solutions on the web interface, and FAQ content didn’t address e-commerce issues.",
           },
           {
-            strong: "Insufficient Support Staff",
-            text: "A shortage of customer service representatives led to increased response times.",
+            title: "Insufficient support staff",
+            text: "A shortage of customer service representatives led to longer response times.",
           },
           {
-            strong: "Unresolved Issues Despite Contact",
-            text: "Even after contacting support, users often left issues unresolved, impacting satisfaction.",
+            title: "Unresolved after contact",
+            text: "Even after contacting support, users often left with issues unresolved.",
           },
         ],
       },
@@ -99,8 +89,8 @@ const segments: StudySegment[] = [
           {
             title: "Phase 2 – Add High-Frequency Purchase Functions",
             points: [
-              "Designed interaction flows for high-frequency purchase scenarios within the AI Chatbot.",
-              "Validated concepts through user flow diagrams, focus groups, and cross-functional collaboration with product and engineering teams.",
+              "Once after-sales support flows were stabilized, expanded the chatbot into high-frequency purchase scenarios (such as mobile top-ups) to increase daily engagement.",
+              "Designed and validated interaction flows through user flow diagrams, focus groups, and cross-functional collaboration with product and engineering teams.",
             ],
           },
           {
@@ -135,6 +125,12 @@ const segments: StudySegment[] = [
         width: 1600,
         height: 901,
       },
+      {
+        src: "/images/portfolio/alixiaomi/image-6.webp",
+        alt: "Slide titled AI Service Expansion Research, with an adoption curve, pie charts, bar charts, and comparison tables.",
+        width: 1600,
+        height: 901,
+      },
     ],
   },
   {
@@ -142,32 +138,21 @@ const segments: StudySegment[] = [
     heading: "Key Insights",
     blocks: [
       {
-        type: "ul",
+        type: "cards",
         items: [
           {
-            strong: "User Adaptation",
-            text: "Successfully integrating AI Chatbots requires understanding and respecting existing user habits to avoid disruption or abandonment.",
+            title: "User adaptation",
+            text: "Integrating AI chatbots requires respecting existing user habits to avoid disruption or abandonment.",
           },
           {
-            strong: "Consistency",
-            text: "Maintaining a consistent support journey across Help Center and AI Chatbot interactions is essential for user trust and satisfaction.",
+            title: "Consistency",
+            text: "A consistent journey across Help Center and chatbot interactions is essential for trust.",
           },
           {
-            strong: "Efficiency Gains",
-            text: "Automating repetitive tasks and streamlining common queries can significantly improve both user experience and operational efficiency.",
+            title: "Efficiency gains",
+            text: "Automating repetitive queries improves both user experience and operational efficiency.",
           },
         ],
-      },
-    ],
-  },
-  {
-    type: "images",
-    images: [
-      {
-        src: "/images/portfolio/alixiaomi/image-6.webp",
-        alt: "Slide titled AI Service Expansion Research, with an adoption curve, pie charts, bar charts, and comparison tables.",
-        width: 1600,
-        height: 901,
       },
     ],
   },
@@ -180,19 +165,22 @@ const segments: StudySegment[] = [
         text: "The project established a foundation for AI Chatbot integration into Alibaba’s customer service ecosystem.",
       },
       {
-        type: "ul",
+        type: "stats",
         items: [
           {
-            strong: "Enhanced Efficiency",
-            text: "Optimized AI Chatbot, CRM, and KBS integrations, reducing customer service call time by 40% (from 5 to 3 minutes).",
+            value: "−40%",
+            label: "Service call time",
+            text: "From 5 to 3 minutes via optimized chatbot, CRM, and KBS integrations.",
           },
           {
-            strong: "Improved Customer Satisfaction",
-            text: "Achieved a 14% increase in after-sales satisfaction scores within one quarter.",
+            value: "+14%",
+            label: "After-sales satisfaction",
+            text: "Increase within one quarter.",
           },
           {
-            strong: "Extensive User Research",
-            text: "Conducted 120 bi-weekly usability tests and interviews to refine AI Chatbot interactions, ensuring a seamless and user-friendly experience.",
+            value: "120",
+            label: "Tests & interviews",
+            text: "Bi-weekly usability sessions refining chatbot interactions.",
           },
         ],
       },
@@ -217,7 +205,7 @@ export default function AlibabaAlixiaomiPage() {
       title="Alibaba's chatbot Alixiaomi - From Help Center to AI Chatbot"
       description="Enhancing Taobao users’ self-service experience with intelligent, automated support."
       category="E-commerce"
-      period="2014–2016"
+      period="2014–2016 · 12 months"
       role="UX Researcher"
       note="Work completed as an in-house employee. Shown with respect to confidentiality."
       hero={{
