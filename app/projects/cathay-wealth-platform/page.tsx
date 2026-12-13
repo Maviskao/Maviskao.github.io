@@ -7,69 +7,6 @@ export const metadata: Metadata = {
     "From concept to launch — delivering an intuitive, high-impact platform. Led UX/UI design and research for a client wealth management platform from scratch, starting with mutual funds.",
 };
 
-const gallery: StudyImage[] = [
-  {
-    src: "/images/portfolio/cathay-wealth/image-2.webp",
-    alt: "Annotated fund detail screens and a single-purchase flow, including a performance chart, an order confirmation, and a success state.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-3.webp",
-    alt: "Orange fund app screens for search, filters, fund lists, and ranking, arranged on an orange background.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-4.webp",
-    alt: "Orange fund app flow from the home page and fund detail through a single purchase, confirmation, success, and a calendar for changing a systematic investment date.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-5.webp",
-    alt: "Diagram linking Understand Investor Behavior, Map the Investor Journey, and Competitor Analysis to a Wealth management Platform.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-6.webp",
-    alt: "Securities & Futures Institute page featuring a report titled Report on Fund Investor Behavior and Preferences, next to ESG report covers.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-7.webp",
-    alt: "A scenario about starting wealth management, a whiteboard covered with sticky notes, and five questions about how people research and allocate investments.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-8.webp",
-    alt: "Investor journey map with stages for research, fund screens and strategies, and portfolio review, including actions, touch points, thoughts, and opportunities.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-9.webp",
-    alt: "Competitive analysis board comparing Fund Rich, Ant Fortune, and Lu Fax on platform architecture and fund details, with a research analysis flow underneath.",
-    width: 1600,
-    height: 900,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-10.webp",
-    alt: "Functional Importance Classification chart sorting fund features into Basic, Advanced, and Unique columns, marked with competitor logos.",
-    width: 1600,
-    height: 901,
-  },
-  {
-    src: "/images/portfolio/cathay-wealth/image-11.webp",
-    alt: "Main navigation mind map for a fund product, branching through Market, Fund Screener, Fund Info, Watch List, My, and Investment.",
-    width: 1600,
-    height: 900,
-  },
-];
-
 const segments: StudySegment[] = [
   {
     type: "section",
@@ -143,7 +80,14 @@ const segments: StudySegment[] = [
   },
   {
     type: "images",
-    images: gallery,
+    images: [
+      {
+        src: "/images/portfolio/cathay-wealth/image-2.webp",
+        alt: "Annotated fund detail screens and a single-purchase flow, including a performance chart, an order confirmation, and a success state.",
+        width: 1600,
+        height: 900,
+      },
+    ],
   },
   {
     type: "section",
@@ -215,12 +159,46 @@ const segments: StudySegment[] = [
     ],
   },
   {
+    type: "images",
+    images: [
+      {
+        src: "/images/portfolio/cathay-wealth/image-3.webp",
+        alt: "Orange fund app screens for search, filters, fund lists, and ranking, arranged on an orange background.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/portfolio/cathay-wealth/image-4.webp",
+        alt: "Orange fund app flow from the home page and fund detail through a single purchase, confirmation, success, and a calendar for changing a systematic investment date.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/portfolio/cathay-wealth/image-5.webp",
+        alt: "Diagram linking Understand Investor Behavior, Map the Investor Journey, and Competitor Analysis to a Wealth management Platform.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+  },
+  {
     type: "section",
     heading: "1-2. Focus Group – Investor Journey Mapping",
     blocks: [
       {
         type: "p",
         text: "I conducted a focus group with wealth management colleagues and managers to co-create a detailed customer journey map and service blueprint, ensuring the platform's initial launch delivered a cohesive and intuitive user experience. To better understand how investors think and behave, I developed a set of guiding questions for user interviews:",
+      },
+    ],
+  },
+  {
+    type: "images",
+    images: [
+      {
+        src: "/images/portfolio/cathay-wealth/image-6.webp",
+        alt: "Securities & Futures Institute page featuring a report titled Report on Fund Investor Behavior and Preferences, next to ESG report covers.",
+        width: 1600,
+        height: 900,
       },
     ],
   },
@@ -278,6 +256,23 @@ const segments: StudySegment[] = [
     ],
   },
   {
+    type: "images",
+    images: [
+      {
+        src: "/images/portfolio/cathay-wealth/image-7.webp",
+        alt: "A scenario about starting wealth management, a whiteboard covered with sticky notes, and five questions about how people research and allocate investments.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/portfolio/cathay-wealth/image-8.webp",
+        alt: "Investor journey map with stages for research, fund screens and strategies, and portfolio review, including actions, touch points, thoughts, and opportunities.",
+        width: 1600,
+        height: 900,
+      },
+    ],
+  },
+  {
     type: "section",
     heading: "Stage 3. Prototype Development",
     blocks: [
@@ -297,6 +292,29 @@ const segments: StudySegment[] = [
             text: "Managed Scrum-based development cycles, delivered features in function-based batches to front-end developers, and ensured smooth collaboration between design, product, and engineering teams.",
           },
         ],
+      },
+    ],
+  },
+  {
+    type: "images",
+    images: [
+      {
+        src: "/images/portfolio/cathay-wealth/image-9.webp",
+        alt: "Competitive analysis board comparing Fund Rich, Ant Fortune, and Lu Fax on platform architecture and fund details, with a research analysis flow underneath.",
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: "/images/portfolio/cathay-wealth/image-10.webp",
+        alt: "Functional Importance Classification chart sorting fund features into Basic, Advanced, and Unique columns, marked with competitor logos.",
+        width: 1600,
+        height: 901,
+      },
+      {
+        src: "/images/portfolio/cathay-wealth/image-11.webp",
+        alt: "Main navigation mind map for a fund product, branching through Market, Fund Screener, Fund Info, Watch List, My, and Investment.",
+        width: 1600,
+        height: 900,
       },
     ],
   },
