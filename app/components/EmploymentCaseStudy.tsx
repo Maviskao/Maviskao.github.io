@@ -161,7 +161,7 @@ function SectionsCaseStudy({
   duration?: string;
   sections: CaseStudySection[];
 }) {
-  const [revealed, setRevealed] = useState<Set<number>>(new Set());
+  const [revealed, setRevealed] = useState<Set<number>>(() => new Set([0]));
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -175,7 +175,7 @@ function SectionsCaseStudy({
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+      { threshold: 0.05, rootMargin: "0px 0px -20px 0px" },
     );
 
     sections.forEach((_, i) => {
@@ -187,66 +187,112 @@ function SectionsCaseStudy({
   }, [sections]);
 
   return (
-    <div className="min-h-screen bg-[#fbfaf7]">
+    <div className="min-h-screen bg-[#fbfaf7] text-[#151515] font-sans antialiased">
       <Navbar />
       <main>
-        <section className="case-study max-w-5xl mx-auto px-6 pt-32 pb-16 bg-[#fbfaf7]">
-          <div className="mb-8">
-            <Link
-              href="/projects"
-              className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e86f59] hover:text-[#151515]"
-            >
-              Back to selected work
-            </Link>
-          </div>
-          {duration && <p className="text-sm font-medium text-[#e86f59] mb-12 reveal-text">{duration}</p>}
-      {sections.map((section, index) => {
-        const revealClass = revealed.has(index) ? "reveal-active" : "reveal-text";
-        return (
-          <div key={index} id={`section-${index}`} className={`mb-20 last:mb-0 ${revealClass}`}>
-            <div className="grid gap-12 md:grid-cols-[280px_1fr] md:gap-20">
-              <div>
-                <p className="text-[#e86f59] font-bold uppercase tracking-[0.16em] text-xs mb-3">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <h2 className="text-3xl font-bold tracking-tight mb-6 text-[#151515]">
-                  {section.heading}
-                </h2>
-              </div>
-              <div className="text-[#656560] leading-8">
-                {section.type === "text" && section.body && (
-                  <div className="space-y-6" dangerouslySetInnerHTML={{ __html: section.body }} />
+        {/* Hero */}
+        <section className="relative overflow-hidden bg-[linear-gradient(120deg,#e5c7ee_0%,#f2d89e_52%,#bce3e1_100%)] px-4 pb-14 pt-4 md:px-10 md:pb-20 md:pt-8">
+          <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-[#f3a9c8]/35 blur-[90px]" />
+          <div className="pointer-events-none absolute -right-20 bottom-16 h-72 w-72 rounded-full bg-[#f7e86c]/40 blur-[90px]" />
+          <div className="relative mx-auto max-w-[1220px] rounded-[28px] bg-[#fbfaf7] px-6 pb-10 pt-24 shadow-[0_20px_60px_rgba(32,27,24,0.1)] md:rounded-[38px] md:px-14 md:pb-14 md:pt-32">
+            <div className="mx-auto max-w-[1040px]">
+              <Link
+                href="/projects"
+                className="inline-block text-xs font-bold uppercase tracking-[0.12em] text-[#e86f59] hover:text-[#151515] transition-colors"
+              >
+                ← Back to selected work
+              </Link>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <span className="rounded-full bg-[#f5cb4e] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#151515]">
+                  Travel · AI Product
+                </span>
+                {duration && (
+                  <span className="rounded-full bg-[#f2eee7] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#151515]">
+                    {duration}
+                  </span>
                 )}
               </div>
+              <h1 className="mt-6 max-w-3xl text-3xl sm:text-4xl md:text-[3.1rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-[#151515]">
+                CoSphere Travel: Companion Matching Platform
+              </h1>
+              <p className="mt-4 max-w-2xl text-[15.5px] md:text-[17px] leading-[1.7] text-[#5c5c57]">
+                Combining UX research with AI-assisted research and rapid prototyping to help solo travelers find compatible travel companions.
+              </p>
             </div>
-
-            {section.images && section.images.length > 0 && (
-              <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-                {section.images.map((image, i) => (
-                  <figure key={i} className="m-0 p-0 reveal-image">
-                    <img
-                      src={image.src}
-                      alt={image.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-auto rounded-[26px] border border-[#d8d8d2] bg-[#fbfaf7]"
-                    />
-                  </figure>
-                ))}
-              </div>
-            )}
           </div>
-        );
-      })}
         </section>
 
-        <section className="bg-[#fbfaf7] px-6 pb-24">
-          <div className="max-w-5xl mx-auto">
+        {/* Sections */}
+        {sections.map((section, index) => {
+          const isVisible = revealed.has(index);
+          const bg = index % 2 === 0 ? "bg-[#fbfaf7]" : "bg-[#f2eee7]";
+          const imgBg = index % 2 === 0 ? "bg-[#f2eee7]" : "bg-[#fbfaf7]";
+          const num = String(index + 1).padStart(2, "0");
+
+          return (
+            <section
+              key={index}
+              id={`section-${index}`}
+              className={`${bg} px-6 py-14 md:px-14 md:py-20`}
+            >
+              <div
+                className={`mx-auto max-w-[1040px] ${
+                  isVisible ? "reveal-text reveal-active" : "reveal-text"
+                }`}
+              >
+                <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+                  <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                    {num} · {section.heading}
+                  </p>
+                  <div className="max-w-2xl">
+                    <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                      {section.heading}
+                    </h2>
+                    {section.type === "text" && section.body && (
+                      <div
+                        className="mt-4 space-y-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57] [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2.5 [&_li]:leading-[1.7] [&_strong]:font-semibold [&_strong]:text-[#151515]"
+                        dangerouslySetInnerHTML={{ __html: section.body }}
+                      />
+                    )}
+                  </div>
+                </div>
+
+                {section.images && section.images.length > 0 && (
+                  <div
+                    className={`mt-10 grid gap-5 ${
+                      section.images.length === 1 ? "mx-auto max-w-[820px]" : "grid-cols-1 md:grid-cols-2"
+                    }`}
+                  >
+                    {section.images.map((image, i) => (
+                      <figure
+                        key={i}
+                        className={`m-0 overflow-hidden rounded-[20px] border border-black/[0.06] ${imgBg} shadow-[0_8px_24px_rgba(32,27,24,0.06)] ${
+                          isVisible ? "reveal-image reveal-active" : "reveal-image"
+                        }`}
+                      >
+                        <img
+                          src={image.src}
+                          alt={image.alt}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-auto block"
+                        />
+                      </figure>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </section>
+          );
+        })}
+
+        <section className="bg-[#fbfaf7] px-6 py-12 md:px-14">
+          <div className="mx-auto max-w-[1040px] border-t border-[#e2e0d8] pt-10">
             <Link
               href="/projects"
               className="inline-flex rounded-full bg-[#f5cb4e] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#151515] transition-transform hover:-translate-y-0.5"
             >
-              Back to work
+              ← Back to work
             </Link>
           </div>
         </section>

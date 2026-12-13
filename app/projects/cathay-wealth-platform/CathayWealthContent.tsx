@@ -208,7 +208,7 @@ export default function CathayWealthContent() {
           </ul>
         </CaseStudySection>
 
-        {/* 04 · Goal + Product Screens (image-2) */}
+        {/* 04 · Goal */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
@@ -248,30 +248,44 @@ export default function CathayWealthContent() {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div className="mt-12 mx-auto max-w-[780px]">
-              <div className="aspect-[16/9] overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_10px_28px_rgba(32,27,24,0.06)]">
+        {/* 05 · Stage 1: Research Approach + image-5 */}
+        <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
+          <div className="mx-auto max-w-[1040px]">
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                05 · Stage 1
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  Research Approach
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>
+                    Initiated the 0→1 product definition with a three-part research framework—combining investor behavior desktop research, internal focus groups, and competitive benchmarking—to uncover core user needs before shaping the platform.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-12 mx-auto max-w-[740px]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_10px_28px_rgba(32,27,24,0.06)]">
                 <img
-                  src="/images/portfolio/cathay-wealth/image-2.webp"
-                  alt="Annotated fund detail screens"
+                  src="/images/portfolio/cathay-wealth/image-5.webp"
+                  alt="Research framework linking investor behavior, journey mapping, and competitor analysis"
                   className="w-full h-full object-cover"
                 />
               </div>
               <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
-                <span className="font-semibold text-[#151515]">Image caption:</span> Annotated fund detail screens and single-purchase flow, including performance chart, order confirmation, and success state.
+                <span className="font-semibold text-[#151515]">Image caption:</span> Three-pillar research framework connecting investor behavior, journey mapping, and competitive analysis.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 05 · Stage 1: Research Approach */}
-        <CaseStudySection number="05 · Stage 1" title="Research Approach">
-          <p>
-            Initiated the project with a comprehensive usability audit of the existing app, employing heuristic evaluation, user interviews, and performance analytics to identify friction points.
-          </p>
-        </CaseStudySection>
-
-        {/* 06 · 1-1 Desktop Research + image-3, 4, 5 */}
+        {/* 06 · 1-1 Desktop Research + image-6 */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
@@ -298,38 +312,22 @@ export default function CathayWealthContent() {
               </div>
             </div>
 
-            <div className="mt-12">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                  <img
-                    src="/images/portfolio/cathay-wealth/image-3.webp"
-                    alt="Orange fund app screens"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                  <img
-                    src="/images/portfolio/cathay-wealth/image-4.webp"
-                    alt="Orange fund app flow"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                  <img
-                    src="/images/portfolio/cathay-wealth/image-5.webp"
-                    alt="Research diagram"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+            <div className="mt-12 mx-auto max-w-[680px]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                <img
+                  src="/images/portfolio/cathay-wealth/image-6.webp"
+                  alt="Securities & Futures Institute report on fund investor behavior and preferences"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
-                <span className="font-semibold text-[#151515]">Image caption:</span> Orange fund app screens and purchase flow, linking investor behavior research with competitive analysis.
+                <span className="font-semibold text-[#151515]">Image caption:</span> Securities &amp; Futures Institute report on fund investor behavior and preferences.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 07 · 1-2 Focus Group + image-6 */}
+        {/* 07 · 1-2 Focus Group + image-7, 8 */}
         <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
@@ -348,33 +346,74 @@ export default function CathayWealthContent() {
               </div>
             </div>
 
-            <div className="mt-12 mx-auto max-w-[620px]">
-              <div className="aspect-[16/9] overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                <img
-                  src="/images/portfolio/cathay-wealth/image-6.webp"
-                  alt="Securities & Futures Institute report"
-                  className="w-full h-full object-cover"
-                />
+            <div className="mt-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                  <img
+                    src="/images/portfolio/cathay-wealth/image-7.webp"
+                    alt="Starting wealth management scenario and whiteboard sticky notes"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                  <img
+                    src="/images/portfolio/cathay-wealth/image-8.webp"
+                    alt="Investor journey map"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
               <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
-                <span className="font-semibold text-[#151515]">Image caption:</span> Securities &amp; Futures Institute page: Fund investor behavior and preferences report, alongside ESG report covers.
+                <span className="font-semibold text-[#151515]">Image caption:</span> Focus group whiteboard notes and investor journey map across research, fund selection, and portfolio review.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 08 · 1-3 Competitive Analysis */}
-        <CaseStudySection
-          number="08 · Competitive Analysis"
-          title="1-3. Competitive Analysis – Feature Benchmarking"
-          bg="bg-[#f2eee7]"
-        >
-          <p>
-            I analyzed two Chinese mutual fund platforms and one Taiwanese platform, comparing their structures and functionalities. Outcome: Features were categorized into Basic, Advanced, and Unique groups, helping prioritize development in alignment with business goals.
-          </p>
-        </CaseStudySection>
+        {/* 08 · 1-3 Competitive Analysis + image-9, 10 */}
+        <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
+          <div className="mx-auto max-w-[1040px]">
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                08 · Competitive Analysis
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  1-3. Competitive Analysis – Feature Benchmarking
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>
+                    I analyzed two Chinese mutual fund platforms and one Taiwanese platform, comparing their structures and functionalities. Outcome: Features were categorized into Basic, Advanced, and Unique groups, helping prioritize development in alignment with business goals.
+                  </p>
+                </div>
+              </div>
+            </div>
 
-        {/* 09 · Stage 2 Information Architecture + image-7, 8 */}
+            <div className="mt-12">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                  <img
+                    src="/images/portfolio/cathay-wealth/image-9.webp"
+                    alt="Competitive analysis board comparing Fund Rich, Ant Fortune, and Lu Fax"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                  <img
+                    src="/images/portfolio/cathay-wealth/image-10.webp"
+                    alt="Feature importance classification into Basic, Advanced, and Unique"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
+                <span className="font-semibold text-[#151515]">Image caption:</span> Competitive analysis board (Fund Rich, Ant Fortune, Lu Fax) and Basic / Advanced / Unique feature prioritization.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 09 · Stage 2 Information Architecture + image-11 */}
         <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
@@ -399,31 +438,22 @@ export default function CathayWealthContent() {
               </div>
             </div>
 
-            <div className="mt-12">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                  <img
-                    src="/images/portfolio/cathay-wealth/image-7.webp"
-                    alt="Starting wealth management scenario"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
-                  <img
-                    src="/images/portfolio/cathay-wealth/image-8.webp"
-                    alt="Investor journey map"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+            <div className="mt-12 mx-auto max-w-[760px]">
+              <div className="aspect-[16/9] overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#f2eee7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
+                <img
+                  src="/images/portfolio/cathay-wealth/image-11.webp"
+                  alt="Main navigation mind map for the wealth platform"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
-                <span className="font-semibold text-[#151515]">Image caption:</span> Starting wealth management scenario and whiteboard notes, plus investor journey map (research, fund screens &amp; strategy, portfolio review).
+                <span className="font-semibold text-[#151515]">Image caption:</span> Main navigation mind map branching across Market, Fund Screener, Fund Info, Watch List, My, and Investment.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 10 · Stage 3 Prototype Development + image-9, 10, 11 */}
+        {/* 10 · Stage 3 Prototype Development + image-2, 3, 4 */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
             <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
@@ -436,7 +466,7 @@ export default function CathayWealthContent() {
                 </h2>
                 <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
                   <p>
-                    Developed a comprehensive information architecture that includes core features such as fund selection tools, portfolio reports, and personalized notifications. Created high-fidelity prototypes using Figma and conducted usability testing to gather feedback and iterate on designs.
+                    Translated the information architecture into wireframes and high-fidelity Figma prototypes, then ran usability testing to iterate before delivering function-based batches in Scrum sprints.
                   </p>
                   <ul className="mt-5 space-y-3">
                     <li className="border-t border-[#dfddd4] pt-3">
@@ -456,28 +486,28 @@ export default function CathayWealthContent() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
                   <img
-                    src="/images/portfolio/cathay-wealth/image-9.webp"
-                    alt="Competitive analysis board"
+                    src="/images/portfolio/cathay-wealth/image-2.webp"
+                    alt="Annotated fund detail screens and single-purchase flow"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
                   <img
-                    src="/images/portfolio/cathay-wealth/image-10.webp"
-                    alt="Feature importance classification"
+                    src="/images/portfolio/cathay-wealth/image-3.webp"
+                    alt="Orange fund app search, filters, and ranking screens"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="aspect-[16/9] overflow-hidden rounded-[18px] border border-black/[0.06] bg-[#fbfaf7] shadow-[0_8px_24px_rgba(32,27,24,0.06)]">
                   <img
-                    src="/images/portfolio/cathay-wealth/image-11.webp"
-                    alt="Navigation mind map"
+                    src="/images/portfolio/cathay-wealth/image-4.webp"
+                    alt="Single purchase, order confirmation, and systematic investment calendar flow"
                     className="w-full h-full object-cover"
                   />
                 </div>
               </div>
               <p className="mt-3.5 text-center text-[13px] leading-relaxed text-[#656560]">
-                <span className="font-semibold text-[#151515]">Image caption:</span> Competitive analysis board, feature importance classification, and navigation mind map.
+                <span className="font-semibold text-[#151515]">Image caption:</span> Final UI screens and interactive flows — fund details, search &amp; ranking, single-purchase confirmation, and systematic investment calendar.
               </p>
             </div>
           </div>
