@@ -1,4 +1,4 @@
-import EmploymentCaseStudy, { type CaseStudySection } from '../../components/case-study/EmploymentCaseStudy'
+import EmploymentCaseStudy, { type CaseStudySection } from '../../components/EmploymentCaseStudy'
 
 export default function CosphereTravelPage() {
   const sections: CaseStudySection[] = [
@@ -240,11 +240,9 @@ export default function CosphereTravelPage() {
   ]
 
   return (
-    <main>
-      <EmploymentCaseStudy
-        duration="Duration: 4 Months"
-        sections={sections}
-      />
-    </main>
+    <EmploymentCaseStudy
+      duration="Duration: 4 Months"
+      sections={sections}
+    />
   )
 }

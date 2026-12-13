@@ -1,7 +1,22 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "./Navbar";
 import ContactSection from "./ContactSection";
+
+export type CaseStudyImage = {
+  src: string;
+  alt: string;
+};
+
+export type CaseStudySection = {
+  heading: string;
+  type: "text" | "images";
+  body?: string;
+  images?: CaseStudyImage[];
+};
 
 export type StudyImage = {
   src: string;
@@ -30,16 +45,31 @@ export type StudySegment =
   | { type: "images"; images: StudyImage[] }
   | { type: "section"; heading: string; blocks: StudyBlock[] };
 
-type EmploymentCaseStudyProps = {
-  title: string;
-  description: string;
-  category: string;
-  period: string;
-  role: string;
-  note: string;
-  hero: StudyImage;
-  segments: StudySegment[];
-};
+type EmploymentCaseStudyProps =
+  | {
+      title: string;
+      description: string;
+      category: string;
+      period: string;
+      role: string;
+      note: string;
+      hero: StudyImage;
+      segments: StudySegment[];
+      duration?: never;
+      sections?: never;
+    }
+  | {
+      duration?: string;
+      sections: CaseStudySection[];
+      title?: never;
+      description?: never;
+      category?: never;
+      period?: never;
+      role?: never;
+      note?: never;
+      hero?: never;
+      segments?: never;
+    };
 
 function Blocks({ blocks, tone = "light" }: { blocks: StudyBlock[]; tone?: "light" | "dark" }) {
   const text = tone === "dark" ? "text-[#c8c8c0]" : "text-[#656560]";
@@ -124,16 +154,115 @@ function StudyImageBlock({ image, priority = false }: { image: StudyImage; prior
   );
 }
 
-export default function EmploymentCaseStudy({
-  title,
-  description,
-  category,
-  period,
-  role,
-  note,
-  hero,
-  segments,
-}: EmploymentCaseStudyProps) {
+function SectionsCaseStudy({
+  duration,
+  sections,
+}: {
+  duration?: string;
+  sections: CaseStudySection[];
+}) {
+  const [revealed, setRevealed] = useState<Set<number>>(new Set());
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = sections.findIndex((_, i) => entry.target.id === `section-${i}`);
+            if (index !== -1) {
+              setRevealed((prev) => new Set([...prev, index]));
+            }
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -60px 0px" },
+    );
+
+    sections.forEach((_, i) => {
+      const el = document.getElementById(`section-${i}`);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [sections]);
+
+  return (
+    <div className="min-h-screen bg-[#fbfaf7]">
+      <Navbar />
+      <main>
+        <section className="case-study max-w-5xl mx-auto px-6 pt-32 pb-16 bg-[#fbfaf7]">
+          <div className="mb-8">
+            <Link
+              href="/projects"
+              className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#e86f59] hover:text-[#151515]"
+            >
+              Back to selected work
+            </Link>
+          </div>
+          {duration && <p className="text-sm font-medium text-[#e86f59] mb-12 reveal-text">{duration}</p>}
+      {sections.map((section, index) => {
+        const revealClass = revealed.has(index) ? "reveal-active" : "reveal-text";
+        return (
+          <div key={index} id={`section-${index}`} className={`mb-20 last:mb-0 ${revealClass}`}>
+            <div className="grid gap-12 md:grid-cols-[280px_1fr] md:gap-20">
+              <div>
+                <p className="text-[#e86f59] font-bold uppercase tracking-[0.16em] text-xs mb-3">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <h2 className="text-3xl font-bold tracking-tight mb-6 text-[#151515]">
+                  {section.heading}
+                </h2>
+              </div>
+              <div className="text-[#656560] leading-8">
+                {section.type === "text" && section.body && (
+                  <div className="space-y-6" dangerouslySetInnerHTML={{ __html: section.body }} />
+                )}
+              </div>
+            </div>
+
+            {section.images && section.images.length > 0 && (
+              <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {section.images.map((image, i) => (
+                  <figure key={i} className="m-0 p-0 reveal-image">
+                    <img
+                      src={image.src}
+                      alt={image.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-auto rounded-[26px] border border-[#d8d8d2] bg-[#fbfaf7]"
+                    />
+                  </figure>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+        </section>
+
+        <section className="bg-[#fbfaf7] px-6 pb-24">
+          <div className="max-w-5xl mx-auto">
+            <Link
+              href="/projects"
+              className="inline-flex rounded-full bg-[#f5cb4e] px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#151515] transition-transform hover:-translate-y-0.5"
+            >
+              Back to work
+            </Link>
+          </div>
+        </section>
+
+        <ContactSection />
+      </main>
+    </div>
+  );
+}
+
+export default function EmploymentCaseStudy(props: EmploymentCaseStudyProps) {
+  if ("sections" in props && props.sections) {
+    return <SectionsCaseStudy duration={props.duration} sections={props.sections} />;
+  }
+
+  const { title, description, category, period, role, note, hero, segments } = props;
   const sectionNumbers = segments.map((segment, index) =>
     segments.slice(0, index + 1).filter((item) => item.type === "section").length,
   );
