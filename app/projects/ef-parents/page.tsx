@@ -4,78 +4,54 @@ import EmploymentCaseStudy, { type StudySegment } from "../../components/Employm
 export const metadata: Metadata = {
   title: "EF Parents App: Unified Communication & Learning | Mavis Kao",
   description:
-    "Connecting parents and Progress Advisors through messaging, learning, and activity tracking",
+    "Connecting parents and Progress Advisors through messaging, learning, and activity tracking. Led UX research and UI/UX design for EF Parents App V2, a dual-sided ecosystem for parents and Progress Advisors.",
 };
 
 const segments: StudySegment[] = [
   {
     type: "section",
-    heading: "Executive Summary",
+    heading: "Overview",
     blocks: [
       {
         type: "p",
-        text: "I led the UX/UI design for EF Parents App V2, upgrading the platform from a one-way notification tool to a dual-sided ecosystem supporting both parents and Progress Advisors (PAs).",
+        text: "EF Parents (EFP) is a platform designed to help parents monitor their children’s English learning progress. The initial version allowed parents to track homework and view multimedia from classes (photos and videos), but lacked a communication channel between parents and Progress Advisors (PAs). Most PAs communicated via WeChat, creating a risk of client attrition if a PA left, as parents might be redirected to competitors.",
       },
       {
         type: "p",
-        text: "By integrating in-app messaging, course progress tracking, media sharing, and activity scheduling, the app successfully centralized parent-PA communication, reduced reliance on third-party tools like WeChat, and strengthened client retention within EF’s ecosystem.",
+        text: "The project aimed to upgrade the app (V2) by enhancing existing functionalities and adding new features to centralize communication, improve learning engagement, and strengthen parent–PA relationships. The key goals were to increase in-app communication, provide parents with greater transparency into their children’s learning journey, and reduce reliance on external platforms like WeChat.",
       },
     ],
   },
   {
     type: "section",
-    heading: "The Challenge",
+    heading: "Challenge",
     blocks: [
-      {
-        type: "p",
-        text: "Before V2, the V1 app was heavily focused on providing information to parents but lacked effective two-way communication channels. This led parents and PAs to rely on external platforms (like WeChat) to discuss children’s learning progress.",
-      },
-      { type: "p", text: "The reliance on external platforms created several challenges:" },
       {
         type: "ul",
         items: [
           {
-            strong: "Fragmented Data:",
-            text: "Communication history and learning records were scattered, making it hard to track engagement or assess the quality of service.",
+            strong: "Fragmented communication:",
+            text: "Parents and PAs relied on WeChat for messaging, risking client retention when PAs changed jobs.",
           },
           {
-            strong: "Risk of Client Churn:",
-            text: "Storing parent relationships on personal WeChat accounts increased the risk of losing clients if a PA left the company.",
+            strong: "Limited functionality:",
+            text: "The first app version only supported homework tracking and multimedia viewing.",
           },
           {
-            strong: "Inefficient Workflows:",
-            text: "PAs had to juggle multiple systems (EF internal tools and WeChat) to communicate, grade homework, and manage schedules.",
+            strong: "Lack of engagement and transparency:",
+            text: "Parents had limited insight into children’s course progress and activity participation.",
           },
         ],
-      },
-      {
-        type: "p",
-        text: "The goal of V2 was to bring both parents and PAs into a unified platform, replacing external workarounds with a secure, centralized experience that supported children’s learning journey.",
-      },
-    ],
-  },
-  {
-    type: "images",
-    images: [
-      {
-        src: "/images/portfolio/ef-parents/image-2.webp",
-        alt: "Chart titled User Need Comparison (Parents vs. Progress Advisors), with columns for functionality, pain points, and needs.",
-        width: 1600,
-        height: 900,
       },
     ],
   },
   {
     type: "section",
-    heading: "Design Strategy & Requirements",
+    heading: "Project Brief",
     blocks: [
       {
         type: "p",
-        text: "Before planning the V2 upgrade, it was essential to clarify the needs of both user groups — parents and Progress Advisors (PAs). In V1, the app only served parents, while PAs relied on EF’s internal system and WeChat for communication. This created fragmented workflows and posed risks for client retention.",
-      },
-      {
-        type: "p",
-        text: "Based on stakeholder alignment, the V2 app was structured around five core modules — Messaging, Study, Scheduling, Media, and Profile — to address both parent and PA needs.",
+        text: "Upgrade EF Parents (EFP) to a V2 version to better serve both parents and Progress Advisors (PAs) by enhancing existing features and introducing new functionalities:",
       },
       {
         type: "ul",
@@ -106,16 +82,26 @@ const segments: StudySegment[] = [
           },
         ],
       },
+      {
+        type: "p",
+        text: "Before planning the V2 upgrade, it was essential to clarify the needs of both user groups — parents and Progress Advisors (PAs). In V1, the app only served parents, while PAs relied on EF’s internal system and WeChat for communication. This created fragmented workflows and posed risks for client retention.",
+      },
     ],
   },
   {
     type: "images",
     images: [
       {
-        src: "/images/portfolio/ef-parents/image-3.webp",
-        alt: "Diagram titled Core Modules & Key Features, with cards for Study, Scheduling, Profile, Media, and Message.",
+        src: "/images/portfolio/ef-parents/image-2.webp",
+        alt: "Role-based pain points table comparing V1 and V2 for parents and Progress Advisors.",
         width: 1600,
-        height: 900,
+        height: 1080,
+      },
+      {
+        src: "/images/portfolio/ef-parents/image-3.webp",
+        alt: "Feature Diagram showing five core modules — Messaging, Study, Scheduling, Media, and Profile — structured around stakeholder alignment.",
+        width: 1600,
+        height: 1080,
       },
     ],
   },
@@ -159,9 +145,9 @@ const segments: StudySegment[] = [
     images: [
       {
         src: "/images/portfolio/ef-parents/image-4.webp",
-        alt: "Four steps labeled Research, Define & Ideate, Test & Refine, and Deliver, describing work on the EF Parents app.",
+        alt: "Design Process Steps showing four stages: Research, Define & Ideate, Test & Refine, and Deliver.",
         width: 1600,
-        height: 900,
+        height: 1080,
       },
     ],
   },
@@ -169,12 +155,18 @@ const segments: StudySegment[] = [
     type: "section",
     heading: "Design Process Steps",
     blocks: [
-      { type: "h3", text: "Wireframing" },
+      {
+        type: "h3",
+        text: "Wireframing",
+      },
       {
         type: "p",
         text: "Developed low-fidelity wireframes to transform requirements into clear user flows and layouts. These wireframes acted as a communication bridge with stakeholders, ensuring alignment on core modules—messaging, study, scheduling, media, and profile—before investing in higher-fidelity design. This stage allowed us to quickly explore alternatives and validate priorities for both parents and PAs.",
       },
-      { type: "h3", text: "Prototyping" },
+      {
+        type: "h3",
+        text: "Prototyping",
+      },
       {
         type: "p",
         text: "Developed interactive prototypes in Axure for both the parent and PA sides of the application. The prototypes incorporated dynamic variables to simulate realistic interactions.",
@@ -183,12 +175,18 @@ const segments: StudySegment[] = [
         type: "p",
         text: "For example, booking events for two children updated counters in real time, similar to a shopping cart experience. These details allowed us to test not only navigation but also functional logic across different user scenarios. In addition, usability test scripts were written around the five core modules (messaging, study, scheduling, media, and profile), ensuring consistency and completeness during evaluation sessions.",
       },
-      { type: "h3", text: "User Research" },
+      {
+        type: "h3",
+        text: "User Research",
+      },
       {
         type: "p",
         text: "Conducted in-person user interviews and usability testing sessions with both parents and PAs in China, Russia, and Jakarta. By involving both roles simultaneously, we captured perspectives from each side of the interaction and observed how workflows connected across the two. Testing early prototypes provided actionable insights to refine communication flows, activity booking, and content organization.",
       },
-      { type: "h3", text: "UI Design" },
+      {
+        type: "h3",
+        text: "UI Design",
+      },
       {
         type: "p",
         text: "Built on validated insights to design high-fidelity interfaces consistent with EF’s brand guidelines. The UI emphasized clarity, accessibility, and trustworthiness, while unifying the experience for both parents and PAs. Iterative design refinements focused on reducing friction in daily tasks, improving visibility into course progress, and creating a cohesive system that supported both communication and learning engagement.",
@@ -202,25 +200,25 @@ const segments: StudySegment[] = [
         src: "/images/portfolio/ef-parents/image-5.webp",
         alt: "Hand-drawn wireframe sketches beside task flows for a parent schedule homepage and booking an event.",
         width: 1600,
-        height: 900,
+        height: 1080,
       },
       {
         src: "/images/portfolio/ef-parents/image-6.webp",
         alt: "Media screens of a parent app, showing photo albums, a video player, and class photos of children.",
         width: 1600,
-        height: 900,
+        height: 1080,
       },
       {
         src: "/images/portfolio/ef-parents/image-7.webp",
         alt: "Scheduling screens listing events such as Sing & Dance, Course Orientation, and DIY Waffles, with attending states and a Book an event button.",
         width: 1600,
-        height: 900,
+        height: 1080,
       },
       {
         src: "/images/portfolio/ef-parents/image-8.webp",
         alt: "Study screens for High Flyers lessons, homework, unit reports, and attendance statistics.",
         width: 1600,
-        height: 900,
+        height: 1080,
       },
     ],
   },
@@ -232,7 +230,10 @@ const segments: StudySegment[] = [
         type: "p",
         text: "The upgraded EF Parents platform integrated communication and learning features into one ecosystem, reducing reliance on external tools like WeChat and strengthening client retention. By introducing in-app messaging, improved homework and course progress tracking, multimedia organization, and activity registration, the app enhanced the overall user experience for both parents and Progress Advisors while supporting children’s learning journey more effectively.",
       },
-      { type: "p", text: "Success was measured by:" },
+      {
+        type: "p",
+        text: "Success was measured by:",
+      },
       {
         type: "ul",
         items: [
@@ -264,8 +265,8 @@ export default function EfParentsPage() {
       title="EF Parents App: Unified Communication & Learning"
       description="Connecting parents and Progress Advisors through messaging, learning, and activity tracking"
       category="EdTech"
-      period="2017–2018"
-      role="Lead Designer"
+      period="9 months"
+      role="UX Researcher, UI/UX Designer"
       note="Work completed as an in-house employee. Shown with respect to confidentiality."
       hero={{
         src: "/images/portfolio/ef-parents/image-1.webp",
