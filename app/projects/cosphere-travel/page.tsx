@@ -3,244 +3,238 @@ import EmploymentCaseStudy, { type CaseStudySection } from '../../components/cas
 export default function CosphereTravelPage() {
   const sections: CaseStudySection[] = [
     {
-      heading: '專案概覽 (Overview)',
+      heading: 'Overview',
       type: 'text',
       body: `
-        <p>CoSphere 是一個專為獨立旅行者設計的旅伴配對平台，根據目的地、旅行日期、預算與個性契合度，幫助使用者找到合適的旅遊夥伴。</p>
-        <p>本案例結合傳統 UX 研究與 AI 輔助研發，我同時擔任產品負責人、UI/UX 設計師與建構者，並使用 AI 結對編程工具進行開發。</p>
+        <p>CoSphere is a travel companion matching platform designed for solo travelers who want to find compatible travel buddies based on destination, travel dates, budget, and personality fit.</p>
+        <p>This project combines traditional UX research with AI-assisted research and development. I simultaneously worked as the product owner, UI/UX designer, and builder using AI pair-programming tools.</p>
+      `,
+    },
+    {
+      heading: 'Problem Definition & Inspiration',
+      type: 'text',
+      body: `
+        <p>Modern travelers often face challenges when looking for travel companions:</p>
+        <ul>
+          <li>Existing platforms are cluttered and disorganized</li>
+          <li>Lack of trust mechanisms</li>
+          <li>Difficult to quickly find partners that match travel style, budget, and schedule</li>
+        </ul>
+        <p>My goal was to create a lightweight, interactive travel companion matching platform that leverages AI collaboration to rapidly prototype and launch.</p>
       `,
       images: [
-        {
-          src: '/images/portfolio/cosphere/cosphere-travel-detail.png',
-          alt: 'CoSphere Travel Companion Matching Platform 專案細節截圖',
-        },
+        { src: '/images/portfolio/cosphere/problem.webp', alt: 'Modern travelers facing challenges when looking for travel companions' },
       ],
     },
     {
-      heading: '商業定義與靈感 (Problem Definition & Inspiration)',
+      heading: 'AI-assisted Workflow',
       type: 'text',
       body: `
-        <p>現代旅行者在尋找旅伴時常面臨以下挑戰：</p>
+        <p>In this project, I acted as both product designer and AI collaborator. I led the research, design, and feature decisions, while AI tools accelerated prototyping and coding.</p>
         <ul>
-          <li>既有平台介面雜亂、難以使用</li>
-          <li>缺乏信任機制</li>
-          <li>難以快速找到符合旅遊風格、預算與行程的夥伴</li>
+          <li><strong>Research & Insights:</strong> Half of user interviews were conducted by ChatGPT, the other half by me, ensuring cross-validated findings.</li>
+          <li><strong>Personas & Journeys:</strong> I created personas and user journey maps; Gemini helped visualize them in clear, structured tables.</li>
+          <li><strong>Implementation & Code:</strong> Claude Code translated my feature flows and responsive layouts into working frontend code, while GPT reviewed and validated security.</li>
+          <li><strong>AI-generated Components:</strong> Initial interfaces—including homepage, travel buddy & trip cards, exploration page, favorites, and user profiles—were built and coded by AI.</li>
         </ul>
-        <p>我的目標是打造一個輕量、具互動性的旅伴配對平台，運用 AI 協作快速完成原型化與上線。</p>
+        <p><strong>My contribution:</strong> I defined the overall page structure and matching flows, fine-tuned UI elements (buttons, card layouts, colors), controlled the user experience, and curated AI outputs to keep what mattered while removing unnecessary elements.</p>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/problem.webp', alt: '現代旅行者尋找旅伴所面臨的挑戰' },
+        { src: '/images/portfolio/cosphere/ia1.webp', alt: 'AI-assisted workflow: research and definition phase' },
+        { src: '/images/portfolio/cosphere/ia2.webp', alt: 'AI-assisted workflow: design and implementation phase' },
       ],
     },
     {
-      heading: 'AI 輔助工作流程 (AI-assisted Workflow)',
+      heading: 'Problem Statement',
       type: 'text',
       body: `
-        <p>本案例中，我同時擔任產品設計師與 AI 協作者。我主導研究、設計與功能決策，AI 工具加速原型與程式開發。</p>
-        <ul>
-          <li><strong>研究與洞見：</strong>一半使用者訪談由 ChatGPT 模擬訪談完成，另一半由我親自進行，確保發現經過交叉驗證。</li>
-          <li><strong>角色與旅程圖：</strong>我建立使用者角色與旅程地圖，Gemini 協助將其視覺化為結構化表格。</li>
-          <li><strong>實作與程式碼：</strong>Claude Code 將我的功能流程與響應式佈局轉譯為可運作的前端程式碼，GPT 則負責安全性檢閱與驗證。</li>
-          <li><strong>AI 生成元件：</strong>首頁、旅伴與行程卡片、探索頁面、收藏與使用者個人檔案等初始介面，皆由 AI 建構與編碼。</li>
-        </ul>
-        <p>我的貢獻：定義整體頁面結構與配對流程，微調 UI 元素（按鈕、卡片佈局、顏色），掌握使用者體驗，並篩選 AI 產出，保留重要內容並移除冗餘元素。</p>
-      `,
-      images: [
-        { src: '/images/portfolio/cosphere/ia1.webp', alt: 'AI 輔助工作流程：研究與定義階段' },
-        { src: '/images/portfolio/cosphere/ia2.webp', alt: 'AI 輔助工作流程：設計與實作階段' },
-      ],
-    },
-    {
-      heading: '問題陳述 (Problem Statement)',
-      type: 'text',
-      body: `
-        <p>旅行者難以找到合適的旅伴，因為旅遊風格、節奏與期待在出發前難以評估。即使匹配成功，行程規劃時因缺乏協作工具，旅程也可能中途破局。</p>
-        <p>根據使用者訪談，此地圖記錄從最初動機、旅伴搜尋、行程規劃，到旅途中遇到的挑戰，每個階段的痛點。</p>
+        <p>Travelers struggle to find compatible companions because trip style, pace, and expectations are difficult to assess before the trip. Even when matched, the journey breaks down during planning due to poor collaboration tools.</p>
+        <p>Based on user interviews, this map captures pain points at every stage of traveling with companions—from initial motivation, companion search, and trip planning, to challenges faced during the trip.</p>
       `,
     },
     {
-      heading: '使用者研究 (User Research)',
+      heading: 'User Research',
       type: 'text',
       body: `
-        <p>為了在保持嚴謹性的同時快速推進，我結合 AI 輔助研究、次要研究與真實訪談：</p>
+        <p>To move quickly while maintaining rigor, I combined AI-assisted research, secondary research, and real interviews:</p>
         <ul>
-          <li>10 場 AI 模擬訪談與 10 場真實使用者訪談（參與者來自台灣與加拿大，並與真實使用者數據交叉驗證）</li>
-          <li>競品分析（Bumble BFF、GAFFL、Couchsurfing）</li>
-          <li>社群研究（Reddit r/solotravel、TripAdvisor 討論串）</li>
-          <li>親和圖分析</li>
+          <li>10 AI-simulated interviews and 10 real user interviews with Taiwanese and Canadian participants (validated by cross-checking with real user data)</li>
+          <li>Competitive analysis (Bumble BFF, GAFFL, Couchsurfing)</li>
+          <li>Community research (Reddit r/solotravel, TripAdvisor threads)</li>
+          <li>Affinity mapping</li>
         </ul>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/research.webp', alt: '使用者研究：訪談、競品分析與親和圖' },
+        { src: '/images/portfolio/cosphere/research.webp', alt: 'User research: interviews, competitive analysis, and affinity mapping' },
       ],
     },
     {
-      heading: '洞見 1：信任落差 (Insight 1: The Trust Gap)',
+      heading: 'Insight 1: The Trust Gap',
       type: 'text',
       body: `
-        <p>高達 70% 的使用者目前透過 Facebook 社群尋找旅伴，但對於詐騙與安全性感到高度不安。這些平台缺乏驗證機制，迫使用戶花費大量時間手動篩選資訊。</p>
-        <p><strong>關鍵發現：</strong>信任與真實性是進入的主要障礙。使用者表示，若能保證安全，願意支付約每月 CAD 5–10 元。</p>
+        <p>While 70% of users currently rely on Facebook groups to find travel buddies, they report high anxiety regarding scams and safety. The lack of verification on these platforms forces users to spend excessive time filtering information manually.</p>
+        <p><strong>Key finding:</strong> Trust and authenticity are the primary barriers to entry. Users expressed a willingness to pay (approx. CAD $5–10/mo) if safety can be guaranteed.</p>
       `,
     },
     {
-      heading: '洞見 2：夥伴關係，非約會 (Insight 2: Companionship, Not Dating)',
+      heading: 'Insight 2: Companionship, Not Dating',
       type: 'text',
       body: `
-        <p>85% 的參與者願意使用專屬的旅伴平台，但他們劃下明確界線：絕對不要「約會 App 的氛圍」。使用者強調，他們尋找的是分攤費用、提供安全感的旅伴，而非浪漫約會對象。</p>
-        <p><strong>關鍵發現：</strong>UI/UX 必須嚴格與約會 App 區隔。設計應聚焦「旅程」，而非「外表」。</p>
+        <p>85% of participants are open to a dedicated travel companion platform, but they drew a hard line: No "Dating App Vibes". Users emphasized that they are looking for partners to split costs and provide safety, not romantic dates.</p>
+        <p><strong>Key finding:</strong> The UI/UX must strictly differentiate itself from dating apps. The focus should be on the "Journey", not just the "Face."</p>
       `,
     },
     {
-      heading: '洞見 3：物流一致性驅動匹配 (Insight 3: Logistics Drive Compatibility)',
+      heading: 'Insight 3: Logistics Drive Compatibility',
       type: 'text',
       body: `
-        <p>在匹配標準方面，超過一半（55%）的使用者將「行程一致性」（目的地、日期、預算）評為比人格測試更重要。單純的共同興趣不足；具體的旅遊計畫才是獨立旅行者的核心連結。</p>
-        <p><strong>關鍵發現：</strong>匹配應基於行程與旅遊風格，而非僅抽象的人格特質。</p>
+        <p>Regarding matching criteria, over half (55%) of users ranked "Itinerary Alignment" (destination, dates, budget) as more critical than personality tests. Shared interests alone are insufficient; concrete travel plans are the core connector for solo travelers.</p>
+        <p><strong>Key finding:</strong> Matching should be based on itineraries and travel styles, not just abstract personality traits.</p>
       `,
     },
     {
-      heading: '關鍵角色 (Key Personas)',
+      heading: 'Key Personas',
       type: 'text',
       body: `
-        <p>本平台是雙邊市場，同時有主辦人（Host）與成員（Member）兩方。</p>
-        <p><strong>角色 1：Alex（28 歲）– 旅程主辦人</strong></p>
+        <p>This platform is a two-sided marketplace, with both Hosts and Members.</p>
+        <p><strong>Persona 1: Alex (28) – Trip Host</strong></p>
         <ul>
-          <li><strong>背景：</strong>軟體工程師，假期穩定，偏好組織良好的旅行。</li>
-          <li><strong>性格：</strong>「高效規劃者」，討厭浪費時間與不確定性。</li>
-          <li><strong>目標：</strong>找到能一起高效規劃行程的旅伴；夥伴預算與精力相近；避免在無效閒聊上浪費時間。</li>
-          <li><strong>痛點：</strong>以往夥伴過於隨興，導致行程延誤；出發前爭論住宿細節。</li>
+          <li><strong>Background:</strong> Software engineer, has stable vacation time, enjoys well-organized trips.</li>
+          <li><strong>Personality:</strong> "Efficient Planner," dislikes wasting time and uncertainty.</li>
+          <li><strong>Goals:</strong> Find travel companions who can plan the trip efficiently together. Companions should have similar budget and energy levels. Avoid spending time on unproductive chatting.</li>
+          <li><strong>Pain Points:</strong> Previous companions were too spontaneous, causing delays in the itinerary. Hates arguing about accommodation details right before departure.</li>
         </ul>
-        <p><strong>角色 2：Bella（24 歲）– 旅程成員</strong></p>
+        <p><strong>Persona 2: Bella (24) – Trip Member</strong></p>
         <ul>
-          <li><strong>背景：</strong>剛畢業的行銷新鮮人，預算有限，渴望探索世界。</li>
-          <li><strong>性格：</strong>「隨性冒險家」，樂於追隨，但重視安全與風格契合。</li>
-          <li><strong>目標：</strong>加入已有初步規劃的行程；主辦人看起來可靠且易於溝通；旅行風格（如預算旅行、省錢旅行）清楚明確。</li>
-          <li><strong>痛點：</strong>擔心加入「糟糕團體」或遇到控制欲強的主辦人；缺乏規劃信心，從頭開始太過耗盡精力。</li>
+          <li><strong>Background:</strong> Recent marketing graduate, limited budget, eager to explore the world.</li>
+          <li><strong>Personality:</strong> "Easy-going Adventurer," happy to follow, but values safety and style alignment.</li>
+          <li><strong>Goals:</strong> Join a trip that already has a rough plan in place. The Host must seem reliable and easy to communicate with. The trip style (e.g., budget travel, frugal travel) must be clear.</li>
+          <li><strong>Pain Points:</strong> Afraid of joining a "bad group" or encountering a controlling Host. Not confident in planning skills; starting from scratch is too exhausting.</li>
         </ul>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/persona1.webp', alt: '關鍵角色：Alex，旅程主辦人' },
-        { src: '/images/portfolio/cosphere/persona2.webp', alt: '關鍵角色：Bella，旅程成員' },
+        { src: '/images/portfolio/cosphere/persona1.webp', alt: 'Key persona: Alex, Trip Host' },
+        { src: '/images/portfolio/cosphere/persona2.webp', alt: 'Key persona: Bella, Trip Member' },
       ],
     },
     {
-      heading: '雙軌用戶旅程圖 (Dual User Journey Map)',
+      heading: 'Dual User Journey Map',
       type: 'images',
       images: [
-        { src: '/images/portfolio/cosphere/journey.webp', alt: '雙軌使用者旅程地圖：主辦人與成員視角' },
+        { src: '/images/portfolio/cosphere/journey.webp', alt: 'Dual user journey map: Host and Member perspectives' },
       ],
     },
     {
-      heading: '功能與架構 (Features & Architecture)',
+      heading: 'Features & Architecture',
       type: 'text',
       body: `
-        <p><strong>產品核心：</strong>讓使用者快速找到合適旅伴，共同創造愉快的旅行體驗，連結「尋找朋友」與「規劃旅程」之間的差距。</p>
-        <p>功能優先級框架：根據使用者價值、可行性與體驗影響，將功能分為三個層次：</p>
+        <p><strong>Product Core:</strong> Enable users to quickly find compatible travel companions and co-create enjoyable travel experiences, bridging the gap between "finding friends" and "planning trips."</p>
+        <p><strong>Feature Prioritization Framework:</strong> We categorize features into three layers based on User Value, Feasibility, and Experience Impact:</p>
         <table>
           <thead>
-            <tr><th>層次</th><th>重點</th><th>範例功能</th></tr>
+            <tr><th>Layer</th><th>Focus</th><th>Example Features</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Core（核心：高價值與高可行性）</strong></td>
-              <td>直接幫助使用者找到並連結旅伴的必要功能</td>
-              <td>旅伴搜尋與配對、行程建立與共享行程、基礎訊息與邀請</td>
+              <td><strong>Core (High Value & High Feasibility)</strong></td>
+              <td>Essential functions that directly help users find and connect with travel companions</td>
+              <td>Travel buddy search & matching, Trip creation & shared itinerary, Basic messaging & invitations</td>
             </tr>
             <tr>
-              <td><strong>Enhancement（增強：中等影響）</strong></td>
-              <td>改善使用者體驗與參與度的功能</td>
-              <td>旅遊風格人格測驗、收藏與推薦、行程更新與日誌貼文</td>
+              <td><strong>Enhancement (Medium Impact)</strong></td>
+              <td>Features that improve user experience or engagement</td>
+              <td>Personality quiz for travel style insights, Favorites & recommendations, Trip updates & diary posts</td>
             </tr>
             <tr>
-              <td><strong>Advanced / Nice-to-Have（進階：高體驗影響、較低可行性）</strong></td>
-              <td>提升長期留存的愉悅功能</td>
-              <td>AI 輔助行程建議、社群分享與社區動態、行為分析與信任指標</td>
+              <td><strong>Advanced / Nice-to-Have (High Experience Impact, Lower Feasibility)</strong></td>
+              <td>Features that enhance delight and long-term retention</td>
+              <td>AI-assisted itinerary suggestions, Social sharing & community feed, Behavioral analytics & trust metrics</td>
             </tr>
           </tbody>
         </table>
         <ul>
-          <li><strong>使用者價值：</strong>每項功能都必須幫助使用者更有效地找到旅伴或規劃旅程。</li>
-          <li><strong>可行性：</strong>專注於 MVP 能夠技術實作的功能。</li>
-          <li><strong>體驗影響：</strong>功能應該對整體旅行體驗產生有意義的改善。</li>
+          <li><strong>User Value:</strong> Each feature must help users find companions or plan trips more effectively.</li>
+          <li><strong>Feasibility:</strong> Focus on technically implementable functions for MVP.</li>
+          <li><strong>Experience Impact:</strong> Features should meaningfully improve the overall travel experience.</li>
         </ul>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/features.webp', alt: '功能與架構：產品核心與功能分層' },
+        { src: '/images/portfolio/cosphere/features.webp', alt: 'Features & architecture: product core and feature layers' },
       ],
     },
     {
-      heading: '功能優先級 (P0/P1/P2) (Feature Prioritization)',
+      heading: 'Feature Prioritization (P0/P1/P2)',
       type: 'text',
       body: `
-        <p>根據使用者價值、可行性與體驗影響，功能分為 P0（必備）、P1（增強）、P2（後續）三個等級，用以決定開發順序與資源投入。</p>
+        <p>Based on User Value, Feasibility, and Experience Impact, features are categorized into P0 (must-have), P1 (enhancement), and P2 (subsequent) levels to determine development order and resource allocation.</p>
       `,
     },
     {
-      heading: '設計與迭代 (Design & Iteration)',
+      heading: 'Design & Iteration',
       type: 'text',
       body: `
-        <p>根據研究洞見（洞見 #3 與 #4），我進行了三輪主要設計迭代，逐步優化配對體驗與介面易用性。</p>
+        <p>Based on research insights (Insight #3 & #4), I conducted three major design iterations to progressively optimize the matching experience and interface usability.</p>
       `,
     },
     {
-      heading: '迭代 1：人格卡片 (Iteration 1 – Personality Cards)',
+      heading: 'Iteration 1: Personality Cards',
       type: 'text',
       body: `
-        <p><strong>Before：</strong>純文字描述，使用者難以快速歸類自己的旅遊風格。</p>
-        <p><strong>After：</strong>根據問卷回答生成卡片，以視覺效果加上一句標語與關鍵字標籤，呈現使用者的旅遊風格。</p>
-        <p><strong>結果：</strong>90% 的使用者能在 5 秒內找到符合自己旅遊風格的卡片。</p>
+        <p><strong>Before:</strong> Text-only descriptions; users struggled to quickly categorize themselves.</p>
+        <p><strong>After:</strong> Cards generated based on questionnaire responses to match users' travel styles, presented with visuals + one-line slogan + keyword tags.</p>
+        <p><strong>Result:</strong> 90% of users could identify the card that matched their travel style within 5 seconds.</p>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/ui1.webp', alt: '迭代 1：人格卡片介面' },
+        { src: '/images/portfolio/cosphere/ui1.webp', alt: 'Iteration 1: Personality Cards interface' },
       ],
     },
     {
-      heading: '迭代 2：匹配介面 (Iteration 2 – Matching Interface)',
+      heading: 'Iteration 2: Matching Interface',
       type: 'text',
       body: `
-        <p><strong>Before：</strong>清單式相似度百分比（風格 75%、預算 60%），不夠直覺。</p>
-        <p><strong>After：</strong>以雷達圖視覺化風格、預算、時間、節奏四維度的相容度。</p>
-        <p><strong>結果：</strong>使用者理解「為何匹配」的程度從 60% 提升至 87%。</p>
+        <p><strong>Before:</strong> List-style percentage similarity (Style 75%, Budget 60%), not intuitive.</p>
+        <p><strong>After:</strong> Radar chart visualizing compatibility across Style / Budget / Time / Pace.</p>
+        <p><strong>Result:</strong> User understanding of "why a match was made" improved from 60% to 87%.</p>
       `,
       images: [
-        { src: '/images/portfolio/cosphere/ui2.webp', alt: '迭代 2：匹配介面與相容度雷達圖' },
+        { src: '/images/portfolio/cosphere/ui2.webp', alt: 'Iteration 2: Matching interface with compatibility radar chart' },
       ],
     },
     {
-      heading: '迭代 3：留言區 (Iteration 3 – Comment Area)',
+      heading: 'Iteration 3: Comment Area',
       type: 'text',
       body: `
-        <p><strong>Before：</strong>留言功能缺乏指引，使用者不知如何開始互動。</p>
-        <p><strong>After：</strong>引入留言區，促進使用者溝通；規劃未來推出共享待辦清單，協作規劃行程。</p>
-        <p><strong>結果：</strong>減少使用者對互動的焦慮，並提供溝通的基礎管道。</p>
+        <p><strong>Before:</strong> Comment feature lacked guidance; users were unsure how to start interacting.</p>
+        <p><strong>After:</strong> Introduced a comment area to facilitate user communication; planned future feature: shared to-do list for collaborative itinerary planning.</p>
+        <p><strong>Result:</strong> Reduced user anxiety around interaction and provided a foundational channel for communication.</p>
       `,
     },
     {
-      heading: '回顧與下一步 (Reflection & Next Steps)',
+      heading: 'Reflection & Next Steps',
       type: 'text',
       body: `
-        <p><strong>AI 是加速器，而非靈丹妙藥：</strong>AI 加速了研究與開發，但以人為中心的洞見與共情力依然關鍵。</p>
-        <p><strong>信任機制應盡早設計：</strong>初版 MVP 省略了評價/評論功能（P1），後續發現這對使用者邁出第一步至關重要。</p>
+        <p><strong>AI is an accelerator, not a silver bullet:</strong> AI speeds up research and development, but human-centered insights and empathy remain critical.</p>
+        <p><strong>Trust mechanisms should be designed early:</strong> The initial MVP omitted evaluation/review features (P1), later identified as crucial for users to take the first step.</p>
       `,
     },
     {
-      heading: '後續規劃 / 計畫增強功能 (Next Steps / Planned Enhancements)',
+      heading: 'Next Steps / Planned Enhancements',
       type: 'text',
       body: `
         <ul>
-          <li><strong>P1（增強）：</strong>評價功能與信任指標——建立信任，為 MVP 後的關鍵功能。</li>
-          <li><strong>P1（增強）：</strong>旅行日誌——提升使用者參與度。</li>
-          <li><strong>P1（增強）：</strong>匹配後互動（聊天）——完成體驗迴圈。</li>
-          <li><strong>P1（增強）：</strong>AI 生成的旅遊靈感牆——啟發創意與共同創作。</li>
-          <li><strong>P1（增強）：</strong>群組協作與共享待辦清單——支持共同規劃行程。</li>
+          <li><strong>P1 (Enhancement):</strong> Review Function & Trust Indicators — Builds trust, key feature after MVP.</li>
+          <li><strong>P1 (Enhancement):</strong> Travel Diary — Increases user engagement.</li>
+          <li><strong>P1 (Enhancement):</strong> Post-Match Interaction (Chat) — Completes the experience loop.</li>
+          <li><strong>P1 (Enhancement):</strong> AI-Generated Travel Inspiration Wall — Inspires creativity and co-creation.</li>
+          <li><strong>P1 (Enhancement):</strong> Group Collaboration & Shared To-Do List — Enables collaborative itinerary planning.</li>
         </ul>
       `,
     },
     {
-      heading: '關鍵啟發 (Key Take away)',
+      heading: 'Key Take away',
       type: 'text',
       body: `
-        <p>本案例讓我深刻理解，在現代產品開發中，設計師的價值遠不止「創造完美視覺」，在於平衡 AI 效率與人文關懷之間的關係。</p>
+        <p>This project gave me a deep understanding that in modern product development, a designer's value goes beyond "creating perfect visuals." It lies in balancing AI efficiency with the human touch.</p>
       `,
     },
   ]
@@ -248,7 +242,7 @@ export default function CosphereTravelPage() {
   return (
     <main>
       <EmploymentCaseStudy
-        duration="期間：4 個月 (Duration: 4 Months)"
+        duration="Duration: 4 Months"
         sections={sections}
       />
     </main>
