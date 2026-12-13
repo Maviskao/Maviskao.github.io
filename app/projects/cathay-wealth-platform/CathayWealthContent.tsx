@@ -23,10 +23,10 @@ const iaFeatures = [
 ];
 
 const goals = [
-  { num: "01", title: "Understand Basic Information", desc: "Gather demographic and personal data about fund investors." },
-  { num: "02", title: "Analyze Behavioral Preferences", desc: "Identify investment goals, habits, and patterns." },
-  { num: "03", title: "Tailor Offerings", desc: "Use insights to customize products and services." },
-  { num: "04", title: "Enhance Experience", desc: "Improve usability and engagement based on investor needs." },
+  { num: "01", title: "Basic Info", desc: "Demographics & investor profile" },
+  { num: "02", title: "Behavior", desc: "Goals, habits & patterns" },
+  { num: "03", title: "Tailoring", desc: "Customized products & services" },
+  { num: "04", title: "Experience", desc: "Usability & engagement" },
 ];
 
 const keyLearnings = [
@@ -44,16 +44,35 @@ const keyLearnings = [
   },
 ];
 
-function SectionHeading({ number, title }: { number: string; title: string }) {
+function CaseStudySection({
+  number,
+  title,
+  bg = "bg-[#fbfaf7]",
+  children,
+}: {
+  number: string;
+  title: string;
+  bg?: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="md:sticky md:top-28 md:self-start">
-      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] mb-2">
-        {number}
-      </p>
-      <h2 className="text-2xl md:text-[1.75rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
-        {title}
-      </h2>
-    </div>
+    <section className={`${bg} px-6 py-14 md:px-14 md:py-20 cw-reveal`}>
+      <div className="mx-auto max-w-[1040px]">
+        <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+          <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+            {number}
+          </p>
+          <div className="max-w-2xl">
+            <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+              {title}
+            </h2>
+            <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+              {children}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -159,72 +178,74 @@ export default function CathayWealthContent() {
         </section>
 
         {/* 01 · Overview */}
-        <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
-          <div className="mx-auto max-w-[1040px] grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-            <SectionHeading number="01 · Overview" title="Overview" />
-            <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-              <p>
-                To provide a seamless way for clients to reinvest assets maturing in other units of our group, I led the design and development of a new wealth management platform from scratch. The first phase focused on mutual funds as the initial investment product, laying the foundation for future wealth management features.
-              </p>
-            </div>
-          </div>
-        </section>
+        <CaseStudySection number="01 · Overview" title="Overview">
+          <p>
+            To provide a seamless way for clients to reinvest assets maturing in other units of our group, I led the design and development of a new wealth management platform from scratch. The first phase focused on mutual funds as the initial investment product, laying the foundation for future wealth management features.
+          </p>
+        </CaseStudySection>
 
         {/* 02 · Challenge */}
-        <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
-          <div className="mx-auto max-w-[1040px] grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-            <SectionHeading number="02 · Challenge" title="Challenge" />
-            <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-              <p>
-                With a portion of client assets reaching maturity in other group units, the challenge was to design a platform that enables clients to easily transfer and allocate these funds within our ecosystem. The solution needed to simplify investment decisions, provide clear asset allocation insights, and establish trust, while creating a fully functional platform from the ground up.
-              </p>
-            </div>
-          </div>
-        </section>
+        <CaseStudySection number="02 · Challenge" title="Challenge" bg="bg-[#f2eee7]">
+          <p>
+            With a portion of client assets reaching maturity in other group units, the challenge was to design a platform that enables clients to easily transfer and allocate these funds within our ecosystem. The solution needed to simplify investment decisions, provide clear asset allocation insights, and establish trust, while creating a fully functional platform from the ground up.
+          </p>
+        </CaseStudySection>
 
         {/* 03 · Project Brief */}
-        <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
-          <div className="mx-auto max-w-[1040px] grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-            <SectionHeading number="03 · Project Brief" title="Project Brief" />
-            <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-              <p>
-                Based on stakeholder alignment, the platform was structured around core modules to address both client and advisor needs:
-              </p>
-              <ul className="mt-5 space-y-3.5">
-                <li className="border-t border-[#dfddd4] pt-3.5">
-                  <span className="font-semibold text-[#151515]">Retain maturing client assets: </span>
-                  <span>Provide a seamless, intuitive way to reinvest within our platform.</span>
-                </li>
-                <li className="border-t border-[#dfddd4] pt-3.5">
-                  <span className="font-semibold text-[#151515]">Build from scratch: </span>
-                  <span>Build a foundational wealth management platform, starting with mutual funds.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        <CaseStudySection number="03 · Project Brief" title="Project Brief">
+          <p>
+            Based on stakeholder alignment, the platform was structured around core modules to address both client and advisor needs:
+          </p>
+          <ul className="mt-5 space-y-3.5">
+            <li className="border-t border-[#dfddd4] pt-3.5">
+              <span className="font-semibold text-[#151515]">Retain maturing client assets: </span>
+              <span>Provide a seamless, intuitive way to reinvest within our platform.</span>
+            </li>
+            <li className="border-t border-[#dfddd4] pt-3.5">
+              <span className="font-semibold text-[#151515]">Build from scratch: </span>
+              <span>Build a foundational wealth management platform, starting with mutual funds.</span>
+            </li>
+          </ul>
+        </CaseStudySection>
 
         {/* 04 · Goal + Product Screens (image-2) */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading number="04 · Goal" title="Goal" />
-              <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-                <ol className="grid gap-4 sm:grid-cols-2">
-                  {goals.map((goal) => (
-                    <li
-                      key={goal.num}
-                      className="rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-5"
-                    >
-                      <p className="text-xs font-bold tracking-[0.1em] text-[#e86f59]">{goal.num}</p>
-                      <p className="mt-1 font-bold text-[#151515]">{goal.title}</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#5c5c57]">{goal.desc}</p>
-                    </li>
-                  ))}
-                </ol>
-                <p className="mt-6">
-                  While the long-term vision included services such as bonds, investment advice, tax planning, and risk management, the initial phase focused on building a robust mutual fund offering.
-                </p>
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                04 · Goal
+              </p>
+              <div className="max-w-3xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  Goal
+                </h2>
+                <div className="mt-5">
+                  <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {goals.map((goal, idx) => (
+                      <li
+                        key={goal.num}
+                        className="relative rounded-2xl border border-[#dfddd4] bg-[#fbfaf7] p-4"
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#f5cb4e]/40 px-2 text-[11px] font-bold text-[#151515]">
+                            {goal.num}
+                          </span>
+                          {idx < goals.length - 1 && (
+                            <span className="hidden lg:inline text-xs text-[#b5b3aa]" aria-hidden="true">
+                              →
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-3 font-bold text-[#151515] text-[15px]">{goal.title}</p>
+                        <p className="mt-1 text-[13px] leading-snug text-[#656560]">{goal.desc}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="mt-5 rounded-xl border border-[#dfddd4] bg-[#fbfaf7]/70 px-4 py-3 text-[13.5px] leading-relaxed text-[#5c5c57]">
+                    <span className="font-semibold text-[#151515]">Phase 1 Scope: </span>
+                    Mutual funds first — building the foundation before expanding to bonds, investment advice, tax planning, and risk management.
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -244,37 +265,36 @@ export default function CathayWealthContent() {
         </section>
 
         {/* 05 · Stage 1: Research Approach */}
-        <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
-          <div className="mx-auto max-w-[1040px] grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-            <SectionHeading number="05 · Stage 1" title="Research Approach" />
-            <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-              <p>
-                Initiated the project with a comprehensive usability audit of the existing app, employing heuristic evaluation, user interviews, and performance analytics to identify friction points.
-              </p>
-            </div>
-          </div>
-        </section>
+        <CaseStudySection number="05 · Stage 1" title="Research Approach">
+          <p>
+            Initiated the project with a comprehensive usability audit of the existing app, employing heuristic evaluation, user interviews, and performance analytics to identify friction points.
+          </p>
+        </CaseStudySection>
 
         {/* 06 · 1-1 Desktop Research + image-3, 4, 5 */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading
-                number="06 · Desktop Research"
-                title="1-1. Desktop Research – Investor Behavior"
-              />
-              <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-                <p>
-                  Conducted comprehensive desktop research using the “Investment Behavior and Preferences Survey Report” to understand investor demographics, preferences, and behaviors.
-                </p>
-                <ul className="mt-5 space-y-3">
-                  {desktopResearchItems.map((item) => (
-                    <li key={item.label} className="border-t border-[#dfddd4] pt-3">
-                      <span className="font-semibold text-[#151515]">{item.label}: </span>
-                      <span>{item.text}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                06 · Desktop Research
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  1-1. Desktop Research – Investor Behavior
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>
+                    Conducted comprehensive desktop research using the “Investment Behavior and Preferences Survey Report” to understand investor demographics, preferences, and behaviors.
+                  </p>
+                  <ul className="mt-5 space-y-3">
+                    {desktopResearchItems.map((item) => (
+                      <li key={item.label} className="border-t border-[#dfddd4] pt-3">
+                        <span className="font-semibold text-[#151515]">{item.label}: </span>
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -312,15 +332,19 @@ export default function CathayWealthContent() {
         {/* 07 · 1-2 Focus Group + image-6 */}
         <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading
-                number="07 · Focus Group"
-                title="1-2. Focus Group – Investor Journey Mapping"
-              />
-              <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-                <p>
-                  I conducted a focus group with wealth management colleagues and managers to co-create a detailed customer journey map and service blueprint, ensuring the platform&apos;s initial launch delivered a cohesive and intuitive user experience.
-                </p>
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                07 · Focus Group
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  1-2. Focus Group – Investor Journey Mapping
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>
+                    I conducted a focus group with wealth management colleagues and managers to co-create a detailed customer journey map and service blueprint, ensuring the platform&apos;s initial launch delivered a cohesive and intuitive user experience.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -340,38 +364,38 @@ export default function CathayWealthContent() {
         </section>
 
         {/* 08 · 1-3 Competitive Analysis */}
-        <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
-          <div className="mx-auto max-w-[1040px] grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-            <SectionHeading
-              number="08 · Competitive Analysis"
-              title="1-3. Competitive Analysis – Feature Benchmarking"
-            />
-            <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-              <p>
-                I analyzed two Chinese mutual fund platforms and one Taiwanese platform, comparing their structures and functionalities. Outcome: Features were categorized into Basic, Advanced, and Unique groups, helping prioritize development in alignment with business goals.
-              </p>
-            </div>
-          </div>
-        </section>
+        <CaseStudySection
+          number="08 · Competitive Analysis"
+          title="1-3. Competitive Analysis – Feature Benchmarking"
+          bg="bg-[#f2eee7]"
+        >
+          <p>
+            I analyzed two Chinese mutual fund platforms and one Taiwanese platform, comparing their structures and functionalities. Outcome: Features were categorized into Basic, Advanced, and Unique groups, helping prioritize development in alignment with business goals.
+          </p>
+        </CaseStudySection>
 
         {/* 09 · Stage 2 Information Architecture + image-7, 8 */}
         <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading
-                number="09 · Information Architecture"
-                title="Stage 2. Information Architecture"
-              />
-              <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-                <p>Based on research insights, the platform&apos;s core features included:</p>
-                <ul className="mt-5 space-y-3">
-                  {iaFeatures.map((item) => (
-                    <li key={item.label} className="border-t border-[#dfddd4] pt-3">
-                      <span className="font-semibold text-[#151515]">{item.label}: </span>
-                      <span>{item.text}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                09 · Information Architecture
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  Stage 2. Information Architecture
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>Based on research insights, the platform&apos;s core features included:</p>
+                  <ul className="mt-5 space-y-3">
+                    {iaFeatures.map((item) => (
+                      <li key={item.label} className="border-t border-[#dfddd4] pt-3">
+                        <span className="font-semibold text-[#151515]">{item.label}: </span>
+                        <span>{item.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -402,25 +426,29 @@ export default function CathayWealthContent() {
         {/* 10 · Stage 3 Prototype Development + image-9, 10, 11 */}
         <section className="bg-[#f2eee7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading
-                number="10 · Prototype Development"
-                title="Stage 3. Prototype Development"
-              />
-              <div className="max-w-2xl text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
-                <p>
-                  Developed a comprehensive information architecture that includes core features such as fund selection tools, portfolio reports, and personalized notifications. Created high-fidelity prototypes using Figma and conducted usability testing to gather feedback and iterate on designs.
-                </p>
-                <ul className="mt-5 space-y-3">
-                  <li className="border-t border-[#dfddd4] pt-3">
-                    <span className="font-semibold text-[#151515]">Wireframe Development: </span>
-                    <span>Designed wireframes for each core feature.</span>
-                  </li>
-                  <li className="border-t border-[#dfddd4] pt-3">
-                    <span className="font-semibold text-[#151515]">UI Design &amp; Development: </span>
-                    <span>Managed Scrum-based development cycles.</span>
-                  </li>
-                </ul>
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                10 · Prototype Development
+              </p>
+              <div className="max-w-2xl">
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  Stage 3. Prototype Development
+                </h2>
+                <div className="mt-4 text-[15.5px] md:text-base leading-[1.75] text-[#5c5c57]">
+                  <p>
+                    Developed a comprehensive information architecture that includes core features such as fund selection tools, portfolio reports, and personalized notifications. Created high-fidelity prototypes using Figma and conducted usability testing to gather feedback and iterate on designs.
+                  </p>
+                  <ul className="mt-5 space-y-3">
+                    <li className="border-t border-[#dfddd4] pt-3">
+                      <span className="font-semibold text-[#151515]">Wireframe Development: </span>
+                      <span>Designed wireframes for each core feature.</span>
+                    </li>
+                    <li className="border-t border-[#dfddd4] pt-3">
+                      <span className="font-semibold text-[#151515]">UI Design &amp; Development: </span>
+                      <span>Managed Scrum-based development cycles.</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
 
@@ -458,18 +486,25 @@ export default function CathayWealthContent() {
         {/* 11 · Key Learnings */}
         <section className="bg-[#fbfaf7] px-6 py-14 md:px-14 md:py-20 cw-reveal">
           <div className="mx-auto max-w-[1040px]">
-            <div className="grid gap-6 md:grid-cols-[240px_1fr] md:gap-14">
-              <SectionHeading number="11 · Key Learnings" title="Key Learnings" />
-              <div className="grid gap-4 sm:grid-cols-3">
-                {keyLearnings.map((card) => (
-                  <div
-                    key={card.title}
-                    className="rounded-2xl border border-[#dfddd4] bg-[#f2eee7]/55 p-5"
-                  >
-                    <p className="font-bold text-[#151515] text-[15px] mb-2">{card.title}</p>
-                    <p className="text-[#5c5c57] text-sm leading-relaxed">{card.desc}</p>
-                  </div>
-                ))}
+            <div className="grid gap-3 md:grid-cols-[190px_1fr] md:gap-12">
+              <p className="pt-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#e86f59] md:sticky md:top-28 md:self-start">
+                11 · Key Learnings
+              </p>
+              <div>
+                <h2 className="text-2xl md:text-[1.85rem] font-bold leading-[1.2] tracking-[-0.025em] text-[#151515]">
+                  Key Learnings
+                </h2>
+                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                  {keyLearnings.map((card) => (
+                    <div
+                      key={card.title}
+                      className="rounded-2xl border border-[#dfddd4] bg-[#f2eee7]/55 p-5"
+                    >
+                      <p className="font-bold text-[#151515] text-[15px] mb-2">{card.title}</p>
+                      <p className="text-[#5c5c57] text-sm leading-relaxed">{card.desc}</p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
