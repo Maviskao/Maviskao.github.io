@@ -231,7 +231,7 @@ export default function EmploymentCaseStudy({
           return (
             <section key={index} className={`${tone} px-6 py-24 md:px-16 md:py-32`}>
               <div className="mx-auto grid max-w-[1060px] gap-12 md:grid-cols-[280px_1fr] md:gap-16">
-                <div>
+                <div className="md:col-span-2">
                   <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e86f59]">
                     {number}
                   </p>
@@ -239,7 +239,9 @@ export default function EmploymentCaseStudy({
                     {segment.heading}
                   </h2>
                 </div>
-                <Blocks blocks={segment.blocks} />
+                <div className="md:col-span-2">
+                  <Blocks blocks={segment.blocks} />
+                </div>
               </div>
             </section>
           );
