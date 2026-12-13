@@ -6,6 +6,7 @@ import Image from "next/image";
 const projects = [
   {
     number: "01",
+    category: "AI Product",
     title: "CoSphere - Travel Companion Matching Platform",
     detail: "UX / Product Design & AI Workflow",
     image: "/images/portfolio/cosphere-cover.avif",
@@ -13,6 +14,7 @@ const projects = [
   },
   {
     number: "02",
+    category: "Fintech",
     title: "LINE Bank Accessibility",
     detail: "Inclusive finance / systems thinking",
     image: "/images/portfolio/line-bank-cover.png",
@@ -20,6 +22,7 @@ const projects = [
   },
   {
     number: "03",
+    category: "Fintech",
     title: "Cathay Wealth Platform",
     detail: "0 to 1 product strategy",
     image: "/images/portfolio/cathay-cover.png",
@@ -27,6 +30,7 @@ const projects = [
   },
   {
     number: "04",
+    category: "E-commerce",
     title: "Alibaba Alixiaomi",
     detail: "AI service / conversational UX",
     image: "/images/portfolio/alibaba-cover.png",
@@ -34,6 +38,7 @@ const projects = [
   },
   {
     number: "05",
+    category: "EdTech",
     title: "EF Parents App",
     detail: "Communication / learning experience",
     image: "/images/portfolio/ef-parents-cover.png",
@@ -59,11 +64,13 @@ export default function EditorialProjectsSection({
       <div className="mx-auto max-w-[1300px]">
         <div className={layout === "grid" ? "space-y-12" : "grid gap-8 md:grid-cols-[minmax(280px,0.8fr)_1.2fr] md:gap-16"}>
           <div className={layout === "grid" ? "flex flex-col gap-6 border-b border-[#d8d8d2] pb-8 md:flex-row md:items-end md:justify-between" : ""}>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#e86f59]">{eyebrow}</p>
-            <h2 className="mt-6 max-w-sm text-4xl font-bold leading-[0.98] tracking-[-0.045em] text-[#151515] md:text-6xl">
-              {heading}
-            </h2>
-            <p className={layout === "grid" ? "max-w-md text-sm leading-6 text-[#656560] md:pb-1" : "mt-6 max-w-xs text-sm leading-6 text-[#656560]"}>{description}</p>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#e86f59]">{eyebrow}</p>
+              <h2 className="mt-4 max-w-md text-3xl font-extrabold leading-[1.05] tracking-[-0.035em] text-[#151515] md:text-5xl">
+                {heading}
+              </h2>
+            </div>
+            <p className={layout === "grid" ? "max-w-md text-sm leading-6 text-[#5c5c57] md:pb-1" : "mt-6 max-w-xs text-sm leading-6 text-[#5c5c57]"}>{description}</p>
           </div>
 
           {layout === "grid" ? (
@@ -76,7 +83,7 @@ export default function EditorialProjectsSection({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ duration: 0.5, delay: index * 0.06 }}
-                  className={`group relative overflow-hidden rounded-[22px] bg-[#eee8d8] ${index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                  className={`group relative overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#eee8d8] shadow-[0_8px_24px_rgba(32,27,24,0.05)] ${index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
                 >
                   <div className={`relative overflow-hidden ${index === 0 ? "aspect-[2.1/1]" : "aspect-[1.2/1]"}`}>
                     <Image
@@ -87,9 +94,14 @@ export default function EditorialProjectsSection({
                       sizes={index === 0 ? "(max-width: 640px) 100vw, 820px" : "(max-width: 640px) 100vw, 410px"}
                     />
                     <div className="absolute inset-0 bg-[#151515]/0 transition-colors duration-500 group-hover:bg-[#151515]/25" />
-                    <span className="absolute left-5 top-5 rounded-full bg-[#fbfaf7]/90 px-3 py-1.5 text-[11px] font-bold text-[#151515] backdrop-blur-sm">
-                      {project.number}
-                    </span>
+                    <div className="absolute left-5 top-5 flex items-center gap-2">
+                      <span className="rounded-full bg-[#fbfaf7]/90 px-3 py-1 text-[11px] font-bold text-[#151515] backdrop-blur-sm">
+                        {project.number}
+                      </span>
+                      <span className="rounded-full bg-[#f5cb4e]/95 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#151515]">
+                        {project.category}
+                      </span>
+                    </div>
                     <span className="absolute bottom-5 right-5 flex h-12 w-12 translate-y-2 items-center justify-center rounded-full bg-[#f5cb4e] text-xl text-[#151515] opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
                       ↗
                     </span>

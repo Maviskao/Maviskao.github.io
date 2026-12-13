@@ -10,7 +10,7 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <EditorialHeroSection />
-        <EditorialProjectsSection />
+        <EditorialProjectsSection layout="grid" />
         <CompaniesSection />
         <ContactSection />
       </main>
