@@ -62,13 +62,21 @@ export default function EmploymentCaseStudy({ duration, sections }: EmploymentCa
             id={`section-${index}`}
             className={`mb-20 last:mb-0 ${revealClass}`}
           >
-            <h2 className="text-3xl font-bold tracking-tight mb-8 text-[#151515]">
-              {section.heading}
-            </h2>
-
-            {section.type === 'text' && section.body && (
-              <div className="space-y-6 text-[#656560] leading-8" dangerouslySetInnerHTML={{ __html: section.body }} />
-            )}
+          <div className="grid gap-12 md:grid-cols-[280px_1fr] md:gap-20">
+            <div>
+              <p className="text-[#e86f59] font-bold uppercase tracking-[0.16em] text-xs mb-3">
+                {String(index + 1).padStart(2, '0')}
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight mb-6 text-[#151515]">
+                {section.heading}
+              </h2>
+            </div>
+            <div className="text-[#656560] leading-8">
+              {section.type === 'text' && section.body && (
+                <div className="space-y-6" dangerouslySetInnerHTML={{ __html: section.body }} />
+              )}
+            </div>
+          </div>
 
             {section.images && section.images.length > 0 && (
               <div className="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
