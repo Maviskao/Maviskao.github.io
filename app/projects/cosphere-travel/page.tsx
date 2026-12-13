@@ -1,4 +1,4 @@
-import EmploymentCaseStudy, { type CaseStudySection } from '../../../components/case-study/EmploymentCaseStudy'
+import EmploymentCaseStudy, { type CaseStudySection } from '../../components/case-study/EmploymentCaseStudy'
 
 export default function CosphereTravelPage() {
   const sections: CaseStudySection[] = [
